@@ -1,0 +1,82 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: why-slow
+spec:
+  version: v0.3.0
+  homepage: https://github.com/iyedM/kubepilot
+  shortDescription: Explain why GenAI workloads are slow
+  description: |
+    Diagnoses tail-latency regressions and silent resource saturation in running
+    Kubernetes GenAI and LLM inference workloads without mutating cluster state.
+    Correlates OpenTelemetry GenAI traces (from Tempo, with prompt and
+    completion text omitted), Kubernetes pod state and events, and standard
+    Prometheus metrics (cAdvisor CFS throttling and Linux PSI CPU contention,
+    plus optional vLLM KV-cache and NVIDIA DCGM GPU metrics when present)
+    through deterministic rules to report the top three probable causes with
+    timestamped evidence and confidence scores, or abstains when ambiguous.
+  caveats: |
+    Requires read-only RBAC permissions to list pods and events in the target
+    namespace, plus network access to Prometheus and an OpenTelemetry trace
+    backend such as Grafana Tempo (GPU/vLLM/DCGM metrics are optional).
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/iyedM/kubepilot/releases/download/v0.3.0/why-slow_linux_amd64.tar.gz
+    sha256: "a8ba1896816b984748a95d6553a0c8dce32dbe0a12a2dce0821d6e597153eed3"
+    files:
+    - from: kubectl-why_slow
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-why_slow
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/iyedM/kubepilot/releases/download/v0.3.0/why-slow_linux_arm64.tar.gz
+    sha256: "be7d79d06ebc3b805f02e985c39530b02edc7c48271abf59d7460fd05caca7d7"
+    files:
+    - from: kubectl-why_slow
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-why_slow
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/iyedM/kubepilot/releases/download/v0.3.0/why-slow_darwin_amd64.tar.gz
+    sha256: "13b6d2084932da050c7a17f8978c6415fe88eb9fea1a3927ca85799040e7afea"
+    files:
+    - from: kubectl-why_slow
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-why_slow
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/iyedM/kubepilot/releases/download/v0.3.0/why-slow_darwin_arm64.tar.gz
+    sha256: "554f645e4b09a4164a257a168ca330b003df94a2a4afd87cd7a1c128689337f1"
+    files:
+    - from: kubectl-why_slow
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-why_slow
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/iyedM/kubepilot/releases/download/v0.3.0/why-slow_windows_amd64.zip
+    sha256: "5ee5f301dd119f368fbb5323be980d70d084298e559af0c7f5301ddf8e547da8"
+    files:
+    - from: kubectl-why_slow.exe
+      to: .
+    - from: LICENSE
+      to: .
+    bin: kubectl-why_slow.exe

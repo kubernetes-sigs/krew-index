@@ -15,10 +15,10 @@ spec:
     security boundary: an agent that runs as your OS user can find other
     credentials on your machine.
   caveats: |
-    Run `kubectl belay serve --context <context>` in its own terminal and
-    give the agent the kubeconfig it prints. `kubectl belay doctor` lists
-    easy ways around it on this machine. Nothing is installed in the
-    cluster. v0.3.0 is a pre-release.
+    kube-belay runs on your machine as a local proxy; nothing is installed
+    in the cluster. It is a seat belt for cooperative agents, not a
+    security boundary: an agent that runs as your OS user can find other
+    credentials on your machine and go around it. v0.3.0 is a pre-release.
   platforms:
     - selector:
         matchLabels: {os: linux, arch: amd64}

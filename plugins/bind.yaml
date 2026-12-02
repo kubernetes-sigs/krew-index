@@ -1,0 +1,60 @@
+# krew-release-bot template for the central kubernetes-sigs/krew-index
+# ("bind" plugin, binary kubectl-bind, installed as `kubectl bind`). The bot
+# renders this on every GitHub release and PRs krew-index. The custom index
+# kbind-dev/krew-index is updated by goreleaser's krews instead.
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: bind
+spec:
+  version: v2.0.0
+  homepage: https://github.com/kbind-dev/kbind
+  shortDescription: Bind a service provider's APIs into your cluster
+  description: |
+    bind binds APIs exported by a provider cluster into your cluster:
+    log in to a provider's gateway, browse its catalog, and bind a service —
+    the result is a one-apply bundle (Secret + Connection + ClusterBinding)
+    consumed by the konnector, the only component that runs on your side.
+    Everything the CLI does is reproducible by hand with curl + kubectl.
+  caveats: |
+    Typical flow:
+      kubectl bind login https://provider.example.com
+      kubectl bind connect            # install the konnector
+      kubectl bind catalog
+      kubectl bind export <name>      # or: export <name> -o yaml (GitOps)
+  platforms:
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/kbind-dev/kbind/releases/download/v2.0.0/kubectl-bind_v2.0.0_darwin_amd64.tar.gz
+    sha256: 71f1500bc489664f0fc14d2693973a7cf7eeee05b74095fbdfc29fe0cea1b630
+    bin: kubectl-bind
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/kbind-dev/kbind/releases/download/v2.0.0/kubectl-bind_v2.0.0_darwin_arm64.tar.gz
+    sha256: 22cdeab658067723128a0cfdf70ce9fd391d4abecb9991634b4bd7aa7e4048aa
+    bin: kubectl-bind
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/kbind-dev/kbind/releases/download/v2.0.0/kubectl-bind_v2.0.0_linux_amd64.tar.gz
+    sha256: 339f0abbe3885c3d8625a530ec9dc8c3d86c78d60775d209689f46c0241d9c5a
+    bin: kubectl-bind
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/kbind-dev/kbind/releases/download/v2.0.0/kubectl-bind_v2.0.0_linux_arm64.tar.gz
+    sha256: 3281149f52cb445b5159efa22aa704931795c927c301edca74c772279ef5c83e
+    bin: kubectl-bind
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/kbind-dev/kbind/releases/download/v2.0.0/kubectl-bind_v2.0.0_windows_amd64.tar.gz
+    sha256: e159b671d468a18c45d366d3d55bf5231a203d345df84dfb5c89edeef15237b6
+    bin: kubectl-bind.exe

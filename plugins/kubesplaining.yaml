@@ -2,8 +2,8 @@
 # krew-release-bot step renders this with the new tag and opens a version-bump
 # PR against kubernetes-sigs/krew-index automatically.
 #
-# v1.5.0 is the git tag (v1.2.0); archive filenames use the bare
-# version (1.2.0), hence 1.5.0 inside the asset URLs.
+# v1.6.0 is the git tag (v1.2.0); archive filenames use the bare
+# version (1.2.0), hence 1.6.0 inside the asset URLs.
 #
 # Test-render locally:
 #   docker run -v $(pwd)/.krew.yaml:/tmp/template-file.yaml \
@@ -14,7 +14,7 @@ kind: Plugin
 metadata:
   name: kubesplaining
 spec:
-  version: v1.5.0
+  version: v1.6.0
   homepage: https://github.com/0hardik1/kubesplaining
   shortDescription: Scan for security risks and RBAC escalation paths
   description: |
@@ -44,8 +44,8 @@ spec:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.5.0/kubesplaining_1.5.0_Darwin_arm64.tar.gz
-    sha256: 19c60a3f451c9bf949644b1e4bb9db5388a084183b94e055144df4f9f9d6dcfa
+    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.6.0/kubesplaining_1.6.0_Darwin_arm64.tar.gz
+    sha256: c92d1b0f24528efa90bc550b0391f31529fb4ad376c647e7d8cf7aa487ab792a
     bin: kubesplaining
     files:
     - from: kubesplaining
@@ -56,8 +56,8 @@ spec:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.5.0/kubesplaining_1.5.0_Darwin_x86_64.tar.gz
-    sha256: 56cb8d2a3e1f5a64478c4511585763265ad9c28273e4afd0eb3f35293cf2e170
+    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.6.0/kubesplaining_1.6.0_Darwin_x86_64.tar.gz
+    sha256: a1d5b815abe7a12ef1e12b73ab9dbe84e7059f1680394c11a3cb51daf8f8b0a4
     bin: kubesplaining
     files:
     - from: kubesplaining
@@ -68,8 +68,8 @@ spec:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.5.0/kubesplaining_1.5.0_Linux_arm64.tar.gz
-    sha256: 1086b341a1be90aa104a9879c5e24bd1f61920f6536f370ab9779265712604c8
+    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.6.0/kubesplaining_1.6.0_Linux_arm64.tar.gz
+    sha256: ac24bcb61810020c1eca41c0be50011516e55c8ea3cece8061b8ced992ea1ea6
     bin: kubesplaining
     files:
     - from: kubesplaining
@@ -80,8 +80,8 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.5.0/kubesplaining_1.5.0_Linux_x86_64.tar.gz
-    sha256: 668da34cfb51f304549e60714568928c2b76e07632d7d8b68fad5eb1553d2c1f
+    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.6.0/kubesplaining_1.6.0_Linux_x86_64.tar.gz
+    sha256: 8edb62b0efdcc5dcfe5a5acee296cb0b6c09d9c5d878e726ae36c4371c071238
     bin: kubesplaining
     files:
     - from: kubesplaining
@@ -92,8 +92,8 @@ spec:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.5.0/kubesplaining_1.5.0_Windows_x86_64.zip
-    sha256: b46669c06c3479f68063f74e4746a655177fa8aa7ac85415aa0d90429f204c33
+    uri: https://github.com/0hardik1/kubesplaining/releases/download/v1.6.0/kubesplaining_1.6.0_Windows_x86_64.zip
+    sha256: 200c5a0fedfc545ddc8c6451dbfc393aa55dfc5ab6a412641624979338fe1c08
     bin: kubesplaining.exe
     files:
     - from: kubesplaining.exe

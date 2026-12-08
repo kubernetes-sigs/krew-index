@@ -1,0 +1,40 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: dra
+spec:
+  version: v0.3.0
+  homepage: https://github.com/johnahull/k8s-dra-inspect
+  shortDescription: Inspect and validate Dynamic Resource Allocation
+  description: |
+    Inspect DRA drivers, devices, classes, claims, and topology; check
+    allocations and capacity; and capture redacted snapshots for offline review.
+  platforms:
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/johnahull/k8s-dra-inspect/releases/download/v0.3.0/dra-inspect_0.3.0_darwin_amd64.tar.gz
+    sha256: a84e6969a2fd2c383cc562e41bb8e6c85e82b24e72ef449d4cd901dcf9df46b0
+    bin: dra-inspect
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/johnahull/k8s-dra-inspect/releases/download/v0.3.0/dra-inspect_0.3.0_darwin_arm64.tar.gz
+    sha256: fde6df1653e7d4dc9a6bac79f806743281fe341cece77f16568b616734e5ef37
+    bin: dra-inspect
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/johnahull/k8s-dra-inspect/releases/download/v0.3.0/dra-inspect_0.3.0_linux_amd64.tar.gz
+    sha256: 1ba355325dcaf0f955cd51fb0929bde69232b5f5e07c7289503cf7b34f4f2828
+    bin: dra-inspect
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/johnahull/k8s-dra-inspect/releases/download/v0.3.0/dra-inspect_0.3.0_linux_arm64.tar.gz
+    sha256: f9f935f8608e4b7104c8422ca2804a29d4c471cfa10b679f676d9f8adb00f2e5
+    bin: dra-inspect

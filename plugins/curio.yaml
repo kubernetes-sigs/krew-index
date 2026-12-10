@@ -8,23 +8,19 @@ spec:
   shortDescription: Browse resource schemas as a tree and edit manifests
   description: |
     Opens the OpenAPI schema of any resource, built-in or custom (CRD), as an
-    interactive tree in the terminal: like kubectl explain, but browsable,
-    with descriptions, find and the schema your own cluster publishes.
+    interactive tree in the terminal, using the schemas your own cluster
+    publishes.
 
-    With -f FILE the same tree edits YAML manifests: every value is checked
+    It also edits YAML manifests in the same tree: every value is checked
     against the schema and common Kubernetes rules as you type, and saving
-    rewrites only the lines you changed. --check prints the problems for CI.
+    rewrites only the lines you changed. The same checks can run without a
+    terminal, for CI.
 
     It only reads discovery and OpenAPI schemas from the cluster, never
     objects, and never changes anything in the cluster.
   caveats: |
-    The schema browser needs a cluster that serves OpenAPI v3
-    (Kubernetes 1.27 or newer) and a terminal of at least 60x10.
-
-    Start with:
-      kubectl curio              # list of resources
-      kubectl curio deploy.spec  # a field of a resource
-      kubectl curio -f FILE      # edit a manifest
+    Needs a cluster that serves OpenAPI v3 (Kubernetes 1.27 or newer) and a
+    terminal of at least 60x10.
   platforms:
   - selector:
       matchLabels:

@@ -1,0 +1,66 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: curio
+spec:
+  version: v0.2.0
+  homepage: https://github.com/ninlil/kubectl-curio
+  shortDescription: Browse resource schemas as a tree and edit manifests
+  description: |
+    Opens the OpenAPI schema of any resource, built-in or custom (CRD), as an
+    interactive tree in the terminal, using the schemas your own cluster
+    publishes.
+
+    It also edits YAML manifests in the same tree: every value is checked
+    against the schema and common Kubernetes rules as you type, and saving
+    rewrites only the lines you changed. The same checks can run without a
+    terminal, for CI.
+
+    It only reads discovery and OpenAPI schemas from the cluster, never
+    objects, and never changes anything in the cluster.
+  caveats: |
+    Needs a cluster that serves OpenAPI v3 (Kubernetes 1.27 or newer) and a
+    terminal of at least 60x10.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/ninlil/kubectl-curio/releases/download/v0.2.0/kubectl-curio_v0.2.0_linux_amd64.tar.gz
+    sha256: f8dad80a0ed6035cd8c4131ab973dc50fd1e43ad1f9dc347352f970f9954daec
+    bin: kubectl-curio
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/ninlil/kubectl-curio/releases/download/v0.2.0/kubectl-curio_v0.2.0_linux_arm64.tar.gz
+    sha256: 485f37fb9d8d0e676e9313e9bbcf1e2490295c47ada5ce93aa28a8ee4eff33f4
+    bin: kubectl-curio
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/ninlil/kubectl-curio/releases/download/v0.2.0/kubectl-curio_v0.2.0_darwin_amd64.tar.gz
+    sha256: 79a79afb3c55b9364cbe69f7954c6372d5a954d64b2148d7ac80c66e9a252862
+    bin: kubectl-curio
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/ninlil/kubectl-curio/releases/download/v0.2.0/kubectl-curio_v0.2.0_darwin_arm64.tar.gz
+    sha256: daf20d36d98f2a54cea1e2eb6f3035d21c37a6402d141d26b3580cc282131526
+    bin: kubectl-curio
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/ninlil/kubectl-curio/releases/download/v0.2.0/kubectl-curio_v0.2.0_windows_amd64.zip
+    sha256: 4ba7896105952ff025cc0db7d39e0e984871b5b5fb4bf94a72036e82d5609653
+    bin: kubectl-curio.exe
+  - selector:
+      matchLabels:
+        os: windows
+        arch: arm64
+    uri: https://github.com/ninlil/kubectl-curio/releases/download/v0.2.0/kubectl-curio_v0.2.0_windows_arm64.zip
+    sha256: a0af151174be0baf7c43c93b95ca0951ca85f624de654dc5feddd3da59e07b70
+    bin: kubectl-curio.exe

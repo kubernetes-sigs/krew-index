@@ -14,10 +14,6 @@ spec:
     impersonation, bind/escalate, creating pods as a service account,
     reading token secrets, node proxy and CSR approval.
 
-      kubectl lift scan                        # risky access, worst first
-      kubectl lift who-can get secrets -n prod # effective, not just direct
-      kubectl lift explain sa/ci/deployer      # what it can do and become
-
     Needs read access to RBAC objects, and to pods and workload
     controllers to link service accounts to what runs as them.
   platforms:

@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: idx
 spec:
-  version: v0.15.0
+  version: v0.15.1
   homepage: https://github.com/jzills/kx
   shortDescription: Select resources by index instead of typing names
   description: |
@@ -18,28 +18,28 @@ spec:
     Index history is stored in ~/.kx/ (%USERPROFILE%\.kx on Windows).
   platforms:
   - selector: {matchLabels: {os: linux, arch: amd64}}
-    uri: https://github.com/jzills/kx/releases/download/v0.15.0/kx_v0.15.0_linux_amd64.tar.gz
-    sha256: 3e188942ce4b1c1c1ea7687069cc0572b8d58344f8a1bc2fd47a83f82b756d1e
+    uri: https://github.com/jzills/kx/releases/download/v0.15.1/kx_v0.15.1_linux_amd64.tar.gz
+    sha256: 19cc975ee9aeed099cf905eb37bea8a19c3f4c449454fcfba20d8edcae228bd9
     bin: kx/kx
   - selector: {matchLabels: {os: linux, arch: arm64}}
-    uri: https://github.com/jzills/kx/releases/download/v0.15.0/kx_v0.15.0_linux_arm64.tar.gz
-    sha256: c0a4894c000ce7ac10e4a60ddc96b14f474ed5c814612d6cb407b35846f207cc
+    uri: https://github.com/jzills/kx/releases/download/v0.15.1/kx_v0.15.1_linux_arm64.tar.gz
+    sha256: 9f7c9fd5fdb05f810ca1082b26792188dd3e2bc4aa36b2e86904c236764b5185
     bin: kx/kx
   - selector: {matchLabels: {os: darwin, arch: amd64}}
-    uri: https://github.com/jzills/kx/releases/download/v0.15.0/kx_v0.15.0_darwin_amd64.tar.gz
-    sha256: 159b7ab35286651bba9c568b712704087e07da294f21f5e712929985ef248e11
+    uri: https://github.com/jzills/kx/releases/download/v0.15.1/kx_v0.15.1_darwin_amd64.tar.gz
+    sha256: 5bc8ab6455a2a5105ddacb11ab6523334a76ef899ab011b2d3d94a556a098916
     bin: kx/kx
   - selector: {matchLabels: {os: darwin, arch: arm64}}
-    uri: https://github.com/jzills/kx/releases/download/v0.15.0/kx_v0.15.0_darwin_arm64.tar.gz
-    sha256: 1843f1a2af0a917febe49d64dee67b41c59d2cc20786827c32e7679d514017ac
+    uri: https://github.com/jzills/kx/releases/download/v0.15.1/kx_v0.15.1_darwin_arm64.tar.gz
+    sha256: 0abc4c506e2e356a2bcc1a06b3e67c91e4b3706a3faf59e57302881c3727e45f
     bin: kx/kx
   # Windows ships as .zip, which krew extracts alongside .tar.gz, and krew
   # only runs .exe entrypoints there — so the archive holds kx/kx.exe.
   - selector: {matchLabels: {os: windows, arch: amd64}}
-    uri: https://github.com/jzills/kx/releases/download/v0.15.0/kx_v0.15.0_windows_amd64.zip
-    sha256: c18dfca9564d1d6104b64bf2a964aa60ae9f2eb85773f04e7bb3145ffa8c8878
+    uri: https://github.com/jzills/kx/releases/download/v0.15.1/kx_v0.15.1_windows_amd64.zip
+    sha256: ebce89e458a0a07d5b822b2c3253184626bab7b22c1bc60c4698f25d763fbfb3
     bin: kx/kx.exe
   - selector: {matchLabels: {os: windows, arch: arm64}}
-    uri: https://github.com/jzills/kx/releases/download/v0.15.0/kx_v0.15.0_windows_arm64.zip
-    sha256: 822d6e097b157ab80d37b4bf9b29a85972e6d5e2b85df20fb11de05cf61371a4
+    uri: https://github.com/jzills/kx/releases/download/v0.15.1/kx_v0.15.1_windows_arm64.zip
+    sha256: 513885cdd5cbb464ab056e0e6da80a9054609a95f53c6eae01b42d005d4770f7
     bin: kx/kx.exe

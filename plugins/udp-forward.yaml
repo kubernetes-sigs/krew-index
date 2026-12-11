@@ -1,0 +1,60 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: udp-forward
+spec:
+  version: v0.2.0
+  homepage: https://github.com/Hexay/kubectl-udp-forward
+  shortDescription: Forward UDP to pods, even to loopback listeners
+  description: |
+    Forwards local UDP ports to a pod, the way kubectl port-forward does for
+    TCP. A small relay is injected into the target pod as an ephemeral
+    container, so it shares the pod's network namespace and reaches UDP
+    listeners bound to 127.0.0.1. Traffic goes over an ordinary
+    pods/portforward connection, one stream per local UDP peer, with
+    datagram boundaries preserved. Targets can be pods, workloads or
+    services; for workloads and services it keeps a standby relay in a
+    second pod and follows rolling updates.
+  caveats: |
+    Adds an ephemeral container (ghcr.io/hexay/kubectl-udp-forward) to the
+    target pod. Ephemeral containers cannot be removed: the relay exits once
+    unused and stays listed as terminated until the pod is replaced.
+    The cluster must be able to pull that image. Requires RBAC for
+    get/list/watch on pods, update on pods/ephemeralcontainers and create
+    on pods/portforward.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/Hexay/kubectl-udp-forward/releases/download/v0.2.0/kubectl-udp-forward_v0.2.0_linux_amd64.tar.gz
+    sha256: 947422eaf187d6eeb9a3e2598d41606b4637de7aba630effe917527fc35512db
+    bin: kubectl-udp_forward
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/Hexay/kubectl-udp-forward/releases/download/v0.2.0/kubectl-udp-forward_v0.2.0_linux_arm64.tar.gz
+    sha256: 8a874b66ce8bdb4c5fc658e89a9d53356af5508983477d80c6f5c0c2dadf4676
+    bin: kubectl-udp_forward
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/Hexay/kubectl-udp-forward/releases/download/v0.2.0/kubectl-udp-forward_v0.2.0_darwin_amd64.tar.gz
+    sha256: fe394fcc9f24cbc1222a1879978065cadeae99161e1db134bdaca96f87a76d5b
+    bin: kubectl-udp_forward
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/Hexay/kubectl-udp-forward/releases/download/v0.2.0/kubectl-udp-forward_v0.2.0_darwin_arm64.tar.gz
+    sha256: 9693ab54dcfe65f0e552372bd6df919e605b317535d517c3888be6ad668a4c7b
+    bin: kubectl-udp_forward
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/Hexay/kubectl-udp-forward/releases/download/v0.2.0/kubectl-udp-forward_v0.2.0_windows_amd64.zip
+    sha256: 9fba2f8b23b4ad9b16e8a04f2442351403320184fb4b780d5d493d5ab9c583fd
+    bin: kubectl-udp_forward.exe

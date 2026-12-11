@@ -1,0 +1,55 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: leash
+spec:
+  version: v0.3.0
+  homepage: https://github.com/simplyzee/leash
+  shortDescription: Guardrails for AI agents running in Kubernetes
+  description: |
+    Leash is a Kubernetes operator that puts guardrails on AI agents:
+    egress allowlists, daily token budgets, human approval for risky MCP
+    tool calls, scoped Vault credentials and a kill switch.
+
+    This plugin shows the state of those guardrails (policies, token use,
+    agent runs and tool calls waiting for approval), approves or denies held
+    tool calls, and freezes or unfreezes agents.
+  caveats: |
+    This plugin needs the Leash operator installed in the cluster:
+      https://github.com/simplyzee/leash#install
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/simplyzee/leash/releases/download/v0.3.0/kubectl-leash_v0.3.0_linux_amd64.tar.gz
+    sha256: d0333f598d1bb8abf6fd0ecd7ddf3a761b76b5dc85ad230799f01919a0c067d5
+    bin: kubectl-leash
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/simplyzee/leash/releases/download/v0.3.0/kubectl-leash_v0.3.0_linux_arm64.tar.gz
+    sha256: 6f747abb0a61ec3c3c7f744ee7991053b7d9c61a128db532b695d3af8309b7b0
+    bin: kubectl-leash
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/simplyzee/leash/releases/download/v0.3.0/kubectl-leash_v0.3.0_darwin_amd64.tar.gz
+    sha256: 82f8ddd50b6e6f3b4494cb1e3751964648ddaddba2960010605c7785c7d52d56
+    bin: kubectl-leash
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/simplyzee/leash/releases/download/v0.3.0/kubectl-leash_v0.3.0_darwin_arm64.tar.gz
+    sha256: 2044dd673de9cc4f6021d85ae3cd47dbd33fd047b4f57f350b1c4f8f837895cb
+    bin: kubectl-leash
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/simplyzee/leash/releases/download/v0.3.0/kubectl-leash_v0.3.0_windows_amd64.tar.gz
+    sha256: 3a67ba528d0bfcd1eb5d0c50996a33e36c603f9fd567e91ff06765adcf0e36fe
+    bin: kubectl-leash.exe

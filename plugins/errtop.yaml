@@ -8,9 +8,9 @@ spec:
   shortDescription: Rank the error lines in container logs
   description: |
     Reads container logs from a file, stdin, or `kubectl logs` and groups the
-    error lines by signature, then ranks them so the noisiest failure comes
-    first. It can print a timeline or write a self-contained HTML report that
-    can be attached to an incident ticket.
+    error lines by signature so the noisiest failure comes first. It can also
+    print a per-minute timeline or write a self-contained HTML report that can
+    be attached to an incident ticket.
 
     Logs are parsed locally; nothing is uploaded.
   caveats: |

@@ -1,0 +1,52 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: cnmsql
+spec:
+  version: v0.11.0
+  homepage: https://cnmsql.co
+  shortDescription: Manage MySQL clusters run by the CNMSQL operator
+  description: |
+    Day-to-day operations for MySQL and MariaDB clusters managed by the
+    CNMSQL - CloudNative for MySQL operator: cluster status, switchover and
+    promotion, fencing, rolling and in-place restarts, configuration reloads,
+    backups and restores, logs, metrics and a SQL shell on any instance.
+  caveats: |
+    This plugin needs the CNMSQL operator installed in the cluster:
+      https://cnmsql.co/quickstart
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/cnmsql/cnmsql/releases/download/v0.11.0/kubectl-cnmsql_0.11.0_linux_amd64.tar.gz
+    sha256: c4e241d9f6e51c47118458375812577eab0d5ec472bd891be82bfb9962c95ea2
+    bin: kubectl-cnmsql
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/cnmsql/cnmsql/releases/download/v0.11.0/kubectl-cnmsql_0.11.0_linux_arm64.tar.gz
+    sha256: 1fa88f458734298e062ce8e26c4339a05169f3ed75f2fb641f975562e5886c9d
+    bin: kubectl-cnmsql
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/cnmsql/cnmsql/releases/download/v0.11.0/kubectl-cnmsql_0.11.0_darwin_amd64.tar.gz
+    sha256: 818dcea309460554b1f7fefccae0cbf252fde9afeb0c5b5eb41328970e445b5d
+    bin: kubectl-cnmsql
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/cnmsql/cnmsql/releases/download/v0.11.0/kubectl-cnmsql_0.11.0_darwin_arm64.tar.gz
+    sha256: 6249f1cf8944d51ced565715e8a0b9653c2ec9e816c8c89e49b9058a8efc32a0
+    bin: kubectl-cnmsql
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/cnmsql/cnmsql/releases/download/v0.11.0/kubectl-cnmsql_0.11.0_windows_amd64.zip
+    sha256: 696315e49b2d3444b936c5a9f0beef4a121d1532d4bb7df1715aaaebd65f9069
+    bin: kubectl-cnmsql.exe

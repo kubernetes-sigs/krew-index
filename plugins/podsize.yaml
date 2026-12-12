@@ -8,16 +8,11 @@ spec:
   shortDescription: Flag pods whose CPU or memory settings are wrong
   description: |
     Sums CPU and memory requests and limits across every container in each pod
-    and gives one verdict per pod: `fix` when a request is above its limit, `set`
-    when nothing is requested, `oversized` when the limit dwarfs real usage, and
-    `ok` otherwise.
-
-    Reads live output from `kubectl`, a saved `kubectl get pods -o json` file, or
-    stdin, so it can run without cluster access:
-
-      kubectl podsize
-      kubectl podsize -n payments
-      kubectl podsize -f pods.json -o html > report.html
+    and gives one diagnostic verdict per pod: `fix` when a request is above its
+    limit, `set` when nothing is requested, `oversized` when the limit dwarfs
+    observed usage, and `ok` otherwise. Input can be a saved
+    `kubectl get pods -o json` file or stdin, so it also runs without cluster
+    access.
 
     Analysis happens locally; nothing is uploaded.
   caveats: |

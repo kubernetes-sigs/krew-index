@@ -12,12 +12,6 @@ spec:
     first. It can print a timeline or write a self-contained HTML report that
     can be attached to an incident ticket.
 
-    Typical use:
-
-      kubectl logs deploy/checkout-api --since=30m | kubectl errtop analyze -
-      kubectl errtop analyze incident.log --timeline
-      kubectl errtop analyze incident.log -o html > report.html
-
     Logs are parsed locally; nothing is uploaded.
   caveats: |
     * Reading logs from a cluster needs the usual `kubectl logs` permissions.

@@ -1,0 +1,68 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: errtop
+spec:
+  version: v0.3.0
+  homepage: https://github.com/Ankitavasudev/errtop
+  shortDescription: Rank the error lines in container logs
+  description: |
+    Reads container logs from a file, stdin, or `kubectl logs` and groups the
+    error lines by signature, then ranks them so the noisiest failure comes
+    first. It can print a timeline or write a self-contained HTML report that
+    can be attached to an incident ticket.
+
+    Typical use:
+
+      kubectl logs deploy/checkout-api --since=30m | kubectl errtop analyze -
+      kubectl errtop analyze incident.log --timeline
+      kubectl errtop analyze incident.log -o html > report.html
+
+    Logs are parsed locally; nothing is uploaded.
+  caveats: |
+    * Reading logs from a cluster needs the usual `kubectl logs` permissions.
+    * `analyze` only classifies lines it recognises as errors; unknown formats
+      are counted as unparsed rather than guessed.
+  platforms:
+    - selector:
+        matchLabels:
+          os: linux
+          arch: amd64
+      uri: https://github.com/Ankitavasudev/errtop/releases/download/v0.3.0/errtop_linux_amd64.tar.gz
+      sha256: 41e94bb0bc659ccb4da13fedb1fdd7c2e517a32932da6846171731aee9489fae
+      bin: errtop
+    - selector:
+        matchLabels:
+          os: linux
+          arch: arm64
+      uri: https://github.com/Ankitavasudev/errtop/releases/download/v0.3.0/errtop_linux_arm64.tar.gz
+      sha256: fa6ff995e7af12bde3ec0c126d983b86451b3e03a8d1cdb063cd69c8ae552e9a
+      bin: errtop
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: amd64
+      uri: https://github.com/Ankitavasudev/errtop/releases/download/v0.3.0/errtop_darwin_amd64.tar.gz
+      sha256: 6d96e429125e8638f471e188d73ed975e2f628d31430bade1a90c90c1108185c
+      bin: errtop
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: arm64
+      uri: https://github.com/Ankitavasudev/errtop/releases/download/v0.3.0/errtop_darwin_arm64.tar.gz
+      sha256: 396f8ecb43e17e1a38e8f1f8baec31f48558d4ec62edc4081ef277b2928e7a2f
+      bin: errtop
+    - selector:
+        matchLabels:
+          os: windows
+          arch: amd64
+      uri: https://github.com/Ankitavasudev/errtop/releases/download/v0.3.0/errtop_windows_amd64.zip
+      sha256: 46d26af807972af253c42e1fdf5cf3165cfbc7f243f79694e7a6bfa30f305190
+      bin: errtop.exe
+    - selector:
+        matchLabels:
+          os: windows
+          arch: arm64
+      uri: https://github.com/Ankitavasudev/errtop/releases/download/v0.3.0/errtop_windows_arm64.zip
+      sha256: e8f1ceec62a1d983b172c387d3aa476eef34b18ea3b0e2c659a7346dbed47e42
+      bin: errtop.exe

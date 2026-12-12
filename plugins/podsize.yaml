@@ -1,0 +1,69 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: podsize
+spec:
+  version: v0.3.0
+  homepage: https://github.com/Ankitavasudev/podsize
+  shortDescription: Flag pods whose CPU or memory settings are wrong
+  description: |
+    Sums CPU and memory requests and limits across every container in each pod
+    and gives one verdict per pod: `fix` when a request is above its limit, `set`
+    when nothing is requested, `oversized` when the limit dwarfs real usage, and
+    `ok` otherwise.
+
+    Reads live output from `kubectl`, a saved `kubectl get pods -o json` file, or
+    stdin, so it can run without cluster access:
+
+      kubectl podsize
+      kubectl podsize -n payments
+      kubectl podsize -f pods.json -o html > report.html
+
+    Analysis happens locally; nothing is uploaded.
+  caveats: |
+    * `oversized` compares limits against the pod's observed usage, so a live
+      cluster needs metrics-server for the usage columns.
+    * The tool only reads pod specs; it never patches or deletes anything.
+  platforms:
+    - selector:
+        matchLabels:
+          os: linux
+          arch: amd64
+      uri: https://github.com/Ankitavasudev/podsize/releases/download/v0.3.0/podsize_linux_amd64.tar.gz
+      sha256: 2e49343fb281f14ddbbc0727ba31323bd4d7ca6c2fe83b059620c6b83781b203
+      bin: podsize
+    - selector:
+        matchLabels:
+          os: linux
+          arch: arm64
+      uri: https://github.com/Ankitavasudev/podsize/releases/download/v0.3.0/podsize_linux_arm64.tar.gz
+      sha256: ae5c2faeceff5ee203b302e948454db5d3d2f746c76d04f885f8dd855a206e1a
+      bin: podsize
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: amd64
+      uri: https://github.com/Ankitavasudev/podsize/releases/download/v0.3.0/podsize_darwin_amd64.tar.gz
+      sha256: cc5fc0ce342660ae9f92eee1fb0224c6613f01f6ae3f6c59773258fa531ef818
+      bin: podsize
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: arm64
+      uri: https://github.com/Ankitavasudev/podsize/releases/download/v0.3.0/podsize_darwin_arm64.tar.gz
+      sha256: ea3303f8fe7ff79057a4e5b70b322381e211bdd7daa291091d87c78a8671bc2c
+      bin: podsize
+    - selector:
+        matchLabels:
+          os: windows
+          arch: amd64
+      uri: https://github.com/Ankitavasudev/podsize/releases/download/v0.3.0/podsize_windows_amd64.zip
+      sha256: 9d65d3754bc7d7a0c38f26872afe8634ba643359b1676700f0b7a594e9ef6895
+      bin: podsize.exe
+    - selector:
+        matchLabels:
+          os: windows
+          arch: arm64
+      uri: https://github.com/Ankitavasudev/podsize/releases/download/v0.3.0/podsize_windows_arm64.zip
+      sha256: bd3db51dd14540a466e8acf361c4702ef299de098c193183fee82dae37b05077
+      bin: podsize.exe

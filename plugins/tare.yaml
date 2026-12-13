@@ -16,10 +16,7 @@ spec:
     server proxy, and installs nothing in the cluster.
   caveats: |
     Needs a Prometheus with cAdvisor data, reachable through the API server
-    proxy. Run this first to see what is missing:
-      kubectl tare check
-    Or try it without a cluster:
-      kubectl tare report --demo
+    proxy.
   platforms:
   - selector:
       matchLabels:

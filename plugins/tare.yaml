@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: tare
 spec:
-  version: v0.1.0
+  version: v0.2.0
   homepage: https://github.com/2listic/tare
   shortDescription: Right-size workloads from CPU pressure, not usage
   description: |
@@ -22,34 +22,34 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/2listic/tare/releases/download/v0.1.0/kubectl-tare_linux_amd64.tar.gz
-    sha256: ab23b437554c891f9c6807e820d5d45a5d6551d330fe9fa3e2759850ff0116e8
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_linux_amd64.tar.gz
+    sha256: 93aa3653a0ffb208463bde873fe0534da28937279ab087d3a2e75a1a73dcd342
     bin: kubectl-tare
   - selector:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/2listic/tare/releases/download/v0.1.0/kubectl-tare_linux_arm64.tar.gz
-    sha256: a28066248add50ba9d8ac8143586cd2224fcab9ec6cf911fd3078c68af1fcd76
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_linux_arm64.tar.gz
+    sha256: 543e0b2c9c989ed47c18d2fe9ee30718a3aff87860c3db8593b8db86687cec3a
     bin: kubectl-tare
   - selector:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/2listic/tare/releases/download/v0.1.0/kubectl-tare_darwin_amd64.tar.gz
-    sha256: 4744a2a75204d1e090d95bdb570dd2bad2228550db9effc668109994300501b2
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_darwin_amd64.tar.gz
+    sha256: b5a9ef14c2ed3cab209f16385e488d6fe803c8b605d49cd9073f3bc7863efd9e
     bin: kubectl-tare
   - selector:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/2listic/tare/releases/download/v0.1.0/kubectl-tare_darwin_arm64.tar.gz
-    sha256: 8eb19a8b763cb208bff60d732328d513b68307850969624c7122ab3ba44ec0bf
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_darwin_arm64.tar.gz
+    sha256: c94989bad3a134e1a3ec3a2ea8cdea45e329341e38ed3382ad2d496648beff40
     bin: kubectl-tare
   - selector:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/2listic/tare/releases/download/v0.1.0/kubectl-tare_windows_amd64.zip
-    sha256: 80f4ee0c86f2448a08a44a3619cb91d60abbeeeec7a4b237f7054358a5e24553
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_windows_amd64.zip
+    sha256: 234828e6dca5b20cae8e020fdab43aaaa82416829802a28eae556505209b6534
     bin: kubectl-tare.exe

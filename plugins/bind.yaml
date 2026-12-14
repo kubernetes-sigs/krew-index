@@ -17,11 +17,9 @@ spec:
     consumed by the konnector, the only component that runs on your side.
     Everything the CLI does is reproducible by hand with curl + kubectl.
   caveats: |
-    Typical flow:
-      kubectl bind login https://provider.example.com
-      kubectl bind connect            # install the konnector
-      kubectl bind catalog
-      kubectl bind export <name>      # or: export <name> -o yaml (GitOps)
+    Binding APIs from a provider requires the konnector agent in your
+    consumer cluster. The plugin can install it for you, or deploy it
+    separately with the Helm chart. See https://docs.kbind.dev for setup.
   platforms:
   - selector:
       matchLabels:

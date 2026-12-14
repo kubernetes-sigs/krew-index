@@ -3,14 +3,14 @@ kind: Plugin
 metadata:
   name: vela
 spec:
-  version: "v1.11.2"
+  version: "v1.12.0"
   platforms:
   - selector:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/oam-dev/kubevela/releases/download/v1.11.2/kubectl-vela-v1.11.2-linux-amd64.tar.gz
-    sha256: a2a623eb0c62dbfdff6da56bd165b99ec884532f4bfaef118a8300ded36f6b4e
+    uri: https://github.com/oam-dev/kubevela/releases/download/v1.12.0/kubectl-vela-v1.12.0-linux-amd64.tar.gz
+    sha256: 25360abd2a8763dc3e2721236446f75c07d32b69991997433a87ae638c6fffee
     files:
     - from: "*/kubectl-vela"
       to: "."
@@ -21,8 +21,8 @@ spec:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/oam-dev/kubevela/releases/download/v1.11.2/kubectl-vela-v1.11.2-darwin-amd64.tar.gz
-    sha256: 71f50031f95b664598743498626e8c6d915298f94cd57af2cc14a1e3ddadc8dd
+    uri: https://github.com/oam-dev/kubevela/releases/download/v1.12.0/kubectl-vela-v1.12.0-darwin-amd64.tar.gz
+    sha256: 7bf8b4064f4e35cee05fc2fd4eab692a9e3325b894ce482dd6085cdf18a2c68a
     files:
     - from: "*/kubectl-vela"
       to: "."
@@ -33,8 +33,8 @@ spec:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/oam-dev/kubevela/releases/download/v1.11.2/kubectl-vela-v1.11.2-windows-amd64.zip
-    sha256: 6ea6d0209b33503b0beb66d6ae626b14ccd83ae48029f42a29b30dd78748193d
+    uri: https://github.com/oam-dev/kubevela/releases/download/v1.12.0/kubectl-vela-v1.12.0-windows-amd64.zip
+    sha256: 06389472befa73dad7326d79466dc3c8f929c27c78a4b96fdb82699c6e09182f
     files:
     - from: "*/kubectl-vela.exe"
       to: "."

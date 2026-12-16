@@ -1,0 +1,81 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: netdoctor
+spec:
+  version: v0.1.2
+  homepage: https://github.com/sudharsanomprakash/kubevirt-netdoctor
+  shortDescription: Diagnose KubeVirt virtual machine networking
+  description: |
+    netdoctor explains how a KubeVirt VM is wired into the network and what is
+    wrong with it: VMI interfaces, the virt-launcher pod, Multus attachments,
+    NetworkAttachmentDefinitions and, from an explicitly collected host
+    snapshot, the node's bridges, OVS ports, VLANs, bonds and routes. Findings
+    state what is wrong, how certain that is, what was expected and what to
+    check next. Cluster commands are read-only and send no traffic.
+  caveats: |
+    Cluster commands need read access to VMs, VMIs, pods and
+    NetworkAttachmentDefinitions. Host commands (host collect, host trace)
+    run on a node and are started explicitly by an operator.
+    Docs: https://github.com/sudharsanomprakash/kubevirt-netdoctor#readme
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/sudharsanomprakash/kubevirt-netdoctor/releases/download/v0.1.2/kubectl-netdoctor_v0.1.2_linux_amd64.tar.gz
+    sha256: 2c8816fe538ed599f1c15fe7b74cfbf0cc74f78de24a43cb7dc938372eb14eee
+    files:
+    - from: kubectl-netdoctor_v0.1.2_linux_amd64/kubectl-netdoctor
+      to: .
+    - from: kubectl-netdoctor_v0.1.2_linux_amd64/LICENSE
+      to: .
+    bin: kubectl-netdoctor
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/sudharsanomprakash/kubevirt-netdoctor/releases/download/v0.1.2/kubectl-netdoctor_v0.1.2_linux_arm64.tar.gz
+    sha256: 6738a9d497d2fd15aaad0938a684af5b4c67f4fc5cea14013033ff4b4302f44b
+    files:
+    - from: kubectl-netdoctor_v0.1.2_linux_arm64/kubectl-netdoctor
+      to: .
+    - from: kubectl-netdoctor_v0.1.2_linux_arm64/LICENSE
+      to: .
+    bin: kubectl-netdoctor
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/sudharsanomprakash/kubevirt-netdoctor/releases/download/v0.1.2/kubectl-netdoctor_v0.1.2_darwin_amd64.tar.gz
+    sha256: 618343a4b06bdd37a726e6ca9cdaf7a6a90063f270b5b3089457b25ac1bfab3c
+    files:
+    - from: kubectl-netdoctor_v0.1.2_darwin_amd64/kubectl-netdoctor
+      to: .
+    - from: kubectl-netdoctor_v0.1.2_darwin_amd64/LICENSE
+      to: .
+    bin: kubectl-netdoctor
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/sudharsanomprakash/kubevirt-netdoctor/releases/download/v0.1.2/kubectl-netdoctor_v0.1.2_darwin_arm64.tar.gz
+    sha256: 5bc7d00e96d6a44c03c54d52e97b2b3b1dd58b2fd252833c65dc1068b290c44b
+    files:
+    - from: kubectl-netdoctor_v0.1.2_darwin_arm64/kubectl-netdoctor
+      to: .
+    - from: kubectl-netdoctor_v0.1.2_darwin_arm64/LICENSE
+      to: .
+    bin: kubectl-netdoctor
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/sudharsanomprakash/kubevirt-netdoctor/releases/download/v0.1.2/kubectl-netdoctor_v0.1.2_windows_amd64.tar.gz
+    sha256: 658318e94e092d87a16aec34c893ee5aa786187de78ebf6ae93ef8b9c343c022
+    files:
+    - from: kubectl-netdoctor_v0.1.2_windows_amd64/kubectl-netdoctor.exe
+      to: .
+    - from: kubectl-netdoctor_v0.1.2_windows_amd64/LICENSE
+      to: .
+    bin: kubectl-netdoctor.exe

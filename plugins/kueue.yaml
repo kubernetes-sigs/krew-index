@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: kueue
 spec:
-  version: v0.21.1
+  version: v0.21.2
   shortDescription: Controls Kueue queueing manager.
   homepage: https://kueue.sigs.k8s.io/docs/reference/kubectl-kueue/
   description: |
@@ -19,27 +19,27 @@ spec:
       matchLabels:
         os: "linux"
         arch: "amd64"
-    uri: https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.1/kubectl-kueue-linux-amd64.tar.gz
-    sha256: a8b67acdeed0454adfbbe30790de7522b46c93762f7c8c642393dfe6a4811842
+    uri: https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.2/kubectl-kueue-linux-amd64.tar.gz
+    sha256: 989d120c8eca10e25390c3baa2af640a7ddc0b1374cfafbb79f39106c50be98a
     bin: "kubectl-kueue"
   - selector:
       matchLabels:
         os: "linux"
         arch: "arm64"
-    uri: https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.1/kubectl-kueue-linux-arm64.tar.gz
-    sha256: 5edbc9ba9262446bbbe5d7bdee19a969e6c14f2bca3af0af7e2097cbab62a3ad
+    uri: https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.2/kubectl-kueue-linux-arm64.tar.gz
+    sha256: a1ebdb7635ee852d75f012b331098b765560f5dec8572c1301b2fdfb4ff12a31
     bin: "kubectl-kueue"
   - selector:
       matchLabels:
         os: "darwin"
         arch: "amd64"
-    uri: https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.1/kubectl-kueue-darwin-amd64.tar.gz
-    sha256: 9217667c3d2c50e8fa8b915639a4d97aad40552f91a159e112f5628b39ea8ebc
+    uri: https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.2/kubectl-kueue-darwin-amd64.tar.gz
+    sha256: 96ff1d298ce117d406a8a762ac35b543845586f9c4d66c78641aaa033ac0e71b
     bin: "kubectl-kueue"
   - selector:
       matchLabels:
         os: "darwin"
         arch: "arm64"
-    uri: https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.1/kubectl-kueue-darwin-arm64.tar.gz
-    sha256: 7fe04faa063a729ff5d0f13c6d8069b193f5ad8d80c2062a132a9af0120c2986
+    uri: https://github.com/kubernetes-sigs/kueue/releases/download/v0.21.2/kubectl-kueue-darwin-arm64.tar.gz
+    sha256: 8508bd2197f4578588000cf2fad8f1c1a90b2613255bb446127430a8f8cb9ba7
     bin: "kubectl-kueue"

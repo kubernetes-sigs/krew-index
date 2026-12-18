@@ -1,0 +1,89 @@
+# Krew plugin manifest — kubectl zen_cleaner (scan / mcp serve).
+# Upstream repository: https://github.com/zenmesh/zen-cleaner
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: zen-cleaner
+spec:
+  version: v0.1.28
+  homepage: https://github.com/zenmesh/zen-cleaner
+  shortDescription: Scan clusters and generate dry-run ZenCleanerPolicy YAML (read-only)
+  description: |
+    Read-only cluster scan that lists cleanup candidates (terminal jobs,
+    dead pods, empty replicasets, unreferenced config data) and can emit
+    dryRun-only ZenCleanerPolicy YAML tailored to what actually exists —
+    without installing the controller first.
+
+    READ-ONLY, ALWAYS: the command never deletes or patches anything; the
+    controller enforces. ConfigMaps and Secrets are listed metadata-only,
+    so Secret values are never received. Unlistable namespaces are
+    reported as skipped, never silently under-reported.
+
+    Scan finds, the controller enforces: apply the emitted dryRun policy
+    with kubectl, observe the controller's dry-run reconciliation, then
+    flip dryRun when you are satisfied.
+  caveats: |
+    This is a 0.x project with a v1alpha1 policy API. Review the
+    repository README and SECURITY.md before scanning clusters beyond
+    your own.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/zenmesh/zen-cleaner/releases/download/0.1.28/zen-cleaner-0.1.28-linux-amd64.tar.gz
+    sha256: c052e95fbcb62a377688099f53d423a6526c2d4e1aedf9117debcb996679fe1e
+    bin: kubectl-zen_cleaner
+    files:
+    - from: "*"
+      to: "."
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/zenmesh/zen-cleaner/releases/download/0.1.28/zen-cleaner-0.1.28-linux-arm64.tar.gz
+    sha256: e72e3c4758120d3ab05593150156ff0f1646f8fb5d0f3cb11cd5f5a931a36062
+    bin: kubectl-zen_cleaner
+    files:
+    - from: "*"
+      to: "."
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/zenmesh/zen-cleaner/releases/download/0.1.28/zen-cleaner-0.1.28-darwin-amd64.tar.gz
+    sha256: bbb81d1a440a6002684d0254adee4590c1a0d953e65c481c109151b3c0c3b220
+    bin: kubectl-zen_cleaner
+    files:
+    - from: "*"
+      to: "."
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/zenmesh/zen-cleaner/releases/download/0.1.28/zen-cleaner-0.1.28-darwin-arm64.tar.gz
+    sha256: 232d2246e4e9b1c540d3d4ea0dd2c17e0567a1131f2154a091c8c554ffefd355
+    bin: kubectl-zen_cleaner
+    files:
+    - from: "*"
+      to: "."
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/zenmesh/zen-cleaner/releases/download/0.1.28/zen-cleaner-0.1.28-windows-amd64.tar.gz
+    sha256: 1bda9cb7205752a7726b6f97524839fc97d4548e7c46923bb13007efbdd3f461
+    bin: kubectl-zen_cleaner.exe
+    files:
+    - from: "*"
+      to: "."
+  - selector:
+      matchLabels:
+        os: windows
+        arch: arm64
+    uri: https://github.com/zenmesh/zen-cleaner/releases/download/0.1.28/zen-cleaner-0.1.28-windows-arm64.tar.gz
+    sha256: 35ea938106a208b6adfe6ffdf5a2f3f3340adb565e09316b7c2675f23ab3ee66
+    bin: kubectl-zen_cleaner.exe
+    files:
+    - from: "*"
+      to: "."

@@ -1,0 +1,50 @@
+# krew plugin manifest template. On each release, krew-release-bot fills in
+# the version, URLs and checksums of the kubectl-lift archives that
+# GoReleaser publishes, and opens a pull request on krew-index.
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: lift
+spec:
+  version: v0.2.0
+  homepage: https://github.com/leeclarkuk/Lift
+  shortDescription: Find risky RBAC and who can effectively do what
+  description: |
+    Analyses the cluster's RBAC, including access gained by escalation:
+    impersonation, bind/escalate, creating pods as a service account,
+    reading token secrets, node proxy and CSR approval.
+
+    Needs read access to RBAC objects, and to pods and workload
+    controllers to link service accounts to what runs as them.
+  platforms:
+  - selector:
+      matchLabels: {os: linux, arch: amd64}
+    uri: https://github.com/leeclarkuk/Lift/releases/download/v0.2.0/kubectl-lift_v0.2.0_linux_amd64.tar.gz
+    sha256: 7cb3bd3dd8ea1f9d7f05181fda699576492e9d41808da8a089fd5f6c1e70aa14
+    bin: kubectl-lift
+  - selector:
+      matchLabels: {os: linux, arch: arm64}
+    uri: https://github.com/leeclarkuk/Lift/releases/download/v0.2.0/kubectl-lift_v0.2.0_linux_arm64.tar.gz
+    sha256: 13d51bc33a4b7c3e0e24068ef97dc61c6d17d98925047020d6ee2778ff1e5c44
+    bin: kubectl-lift
+  - selector:
+      matchLabels: {os: darwin, arch: amd64}
+    uri: https://github.com/leeclarkuk/Lift/releases/download/v0.2.0/kubectl-lift_v0.2.0_darwin_amd64.tar.gz
+    sha256: 46ef602a42f28b2ce2d441a586c54940ae19884db99a95593e3c3b29939d8cf6
+    bin: kubectl-lift
+  - selector:
+      matchLabels: {os: darwin, arch: arm64}
+    uri: https://github.com/leeclarkuk/Lift/releases/download/v0.2.0/kubectl-lift_v0.2.0_darwin_arm64.tar.gz
+    sha256: 250db7da0b1e4ff5ed5bc52547574d842fad52d304b6767d42893d3849432e53
+    bin: kubectl-lift
+  - selector:
+      matchLabels: {os: windows, arch: amd64}
+    uri: https://github.com/leeclarkuk/Lift/releases/download/v0.2.0/kubectl-lift_v0.2.0_windows_amd64.zip
+    sha256: 1007815d8f712ec124e6e8a7802d3c6191abc69ff401f2e9f4c706e6b1647d11
+    bin: kubectl-lift.exe
+  - selector:
+      matchLabels: {os: windows, arch: arm64}
+    uri: https://github.com/leeclarkuk/Lift/releases/download/v0.2.0/kubectl-lift_v0.2.0_windows_arm64.zip
+    sha256: c23f50a0603158a775423188b1aff6d63a68ca66cb0c14fdcccb8e14d2591561
+    bin: kubectl-lift.exe
+

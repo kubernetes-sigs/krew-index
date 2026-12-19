@@ -1,0 +1,50 @@
+# Krew plugin manifest — kubectl zen-meerkat kev list.
+# Upstream repository: https://github.com/zenmesh/zen-meerkat
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: zen-meerkat
+spec:
+  version: v0.2.7
+  homepage: https://github.com/zenmesh/zen-meerkat
+  shortDescription: Cluster KEV report backed by zen-meerkat
+  description: |
+    Lists CVEs found in the cluster by Trivy Operator, enriched with
+    zen-meerkat observations (CISA KEV status, EPSS, composite risk score),
+    and prints the actively-exploited subset, ranked by composite score.
+
+    Read-only: reads VulnerabilityReport CRs and zen-meerkat data, writes
+    nothing anywhere. Requires Trivy Operator (the reports) and a reachable
+    zen-meerkat (the enrichment).
+  caveats: |
+    Requires Trivy Operator for the scan reports and a reachable zen-meerkat
+    for the enrichment. Read-only: nothing is written to the cluster.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/zenmesh/zen-meerkat/releases/download/v0.2.7/zen-meerkat_linux_amd64.tar.gz
+    sha256: b63ea3d094e4b4f31b563b68d1afc49fa882dac75aeb169e1582067b42e83aef
+    bin: zen-meerkat
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/zenmesh/zen-meerkat/releases/download/v0.2.7/zen-meerkat_linux_arm64.tar.gz
+    sha256: 11eb1a8421739a563969d4fdb53e931501fb8a4b0f7bb98d0947234b453d7409
+    bin: zen-meerkat
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/zenmesh/zen-meerkat/releases/download/v0.2.7/zen-meerkat_darwin_amd64.tar.gz
+    sha256: f1f68bacf795a0c55d780fe1c916a702c9088eed313cd530b92855b52e62cb67
+    bin: zen-meerkat
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/zenmesh/zen-meerkat/releases/download/v0.2.7/zen-meerkat_darwin_arm64.tar.gz
+    sha256: 62e10654d6bae81716a5e9f0abd741f93815c94b02f85791dca83cfd03827b48
+    bin: zen-meerkat

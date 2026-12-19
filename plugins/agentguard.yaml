@@ -1,0 +1,57 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: agentguard
+spec:
+  version: "v0.1.0"
+  homepage: https://github.com/alexremn/kubectl-agentguard
+  shortDescription: Audit RBAC and EKS IAM blast radius of AI agents
+  description: |
+    Audits ServiceAccounts, RBAC roles and bindings, and workloads for
+    permissions that would let a prompt-injected or buggy AI agent read secrets,
+    exec into pods, escalate its privileges or delete stateful resources.
+    Works on a live cluster or on local manifests, explains where a permission
+    comes from, and proposes a narrower role. Read-only: it issues only list
+    requests and never applies anything.
+  caveats: |
+    By default, audit selects subjects whose name, namespace, labels or workloads
+    look like an AI agent or automation. Use --all-subjects for the others too.
+    A live audit needs permission to list RBAC objects and ServiceAccounts in the
+    whole cluster (ServiceAccounts in one namespace with -n). Permission to list
+    workloads is optional: without it there is a warning, and AG008 is incomplete.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/alexremn/kubectl-agentguard/releases/download/v0.1.0/kubectl-agentguard_linux_amd64.tar.gz
+    sha256: d118433ac6ec44eede10a3a1da34f72e84f3518716eea348e749325d25006589
+    bin: kubectl-agentguard
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/alexremn/kubectl-agentguard/releases/download/v0.1.0/kubectl-agentguard_linux_arm64.tar.gz
+    sha256: ab9dff2cc96c2627033f8460671d340c9907353cc2efa328d5c2eeeb44fc35f4
+    bin: kubectl-agentguard
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/alexremn/kubectl-agentguard/releases/download/v0.1.0/kubectl-agentguard_darwin_amd64.tar.gz
+    sha256: 5791ad3c68fe223f52fe83f4dac9802822afb3728e77a26cd9853d3a684b5a87
+    bin: kubectl-agentguard
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/alexremn/kubectl-agentguard/releases/download/v0.1.0/kubectl-agentguard_darwin_arm64.tar.gz
+    sha256: cc09bf9717a58e989c70c609508f65491a5c275862c49bd32b6d370618293446
+    bin: kubectl-agentguard
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/alexremn/kubectl-agentguard/releases/download/v0.1.0/kubectl-agentguard_windows_amd64.zip
+    sha256: 93c988cf1f43bb66f5fc5e909d4a11e9b1bc7c6269c9f5d689d9c5b8f60dcba6
+    bin: kubectl-agentguard.exe

@@ -1,0 +1,102 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: pq-doctor
+spec:
+  version: v0.20.1
+  homepage: https://fakiolinho.github.io/pq-doctor/
+  shortDescription: Find services that aren't post-quantum yet
+  description: |
+    Checks which Services, Ingresses and OpenShift Routes in a cluster
+    negotiate post-quantum key exchange (hybrid ML-KEM, such as
+    X25519MLKEM768), the protection against "harvest now, decrypt later".
+
+    ClusterIP services can't be reached from a laptop, so the plugin runs
+    the audit in the cluster: it creates a short-lived Job with a read-only
+    ClusterRole (list Services, Ingresses and Routes; get the kube-system
+    namespace), prints the Job's report here, and removes what it created.
+    Each row gets a verdict and a fix; --profile cnsa2 judges against NSA's
+    CNSA 2.0 (ML-KEM-1024), and --strict fails a CI job when anything isn't
+    ready. Reports: table, JSON, HTML, Markdown, SARIF.
+  caveats: |
+    This plugin creates, for the length of a run, a ServiceAccount, a
+    ClusterRole and ClusterRoleBinding (read-only) and a Job running
+    ghcr.io/fakiolinho/pq-doctor, labelled
+    app.kubernetes.io/managed-by=pq-doctor-cluster, and removes them after.
+    Your kubectl user needs permission to create them. Where the cluster
+    can't pull from ghcr.io, use an internal registry copy instead.
+
+    Docs: https://fakiolinho.github.io/pq-doctor/guides/kubernetes/
+  platforms:
+    - selector:
+        matchLabels:
+          os: linux
+          arch: amd64
+      uri: https://github.com/fakiolinho/pq-doctor/releases/download/v0.20.1/pq-doctor-x86_64-unknown-linux-musl.tar.gz
+      sha256: ae8bdff119662cab6e3dd45799962962a448d9e67b34e6064e40ccb547c26503
+      bin: pq-doctor
+      files:
+        - from: pq-doctor
+          to: .
+        - from: LICENSE
+          to: .
+    - selector:
+        matchLabels:
+          os: linux
+          arch: arm64
+      uri: https://github.com/fakiolinho/pq-doctor/releases/download/v0.20.1/pq-doctor-aarch64-unknown-linux-musl.tar.gz
+      sha256: 68faa831829bea09b038a71705754b18642ea3985ff3dbbf158754b3e4972fda
+      bin: pq-doctor
+      files:
+        - from: pq-doctor
+          to: .
+        - from: LICENSE
+          to: .
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: amd64
+      uri: https://github.com/fakiolinho/pq-doctor/releases/download/v0.20.1/pq-doctor-x86_64-apple-darwin.tar.gz
+      sha256: d3e7ad28462462d29887be7bda9bc5864c9edafb8183053d9fb501772ec9e070
+      bin: pq-doctor
+      files:
+        - from: pq-doctor
+          to: .
+        - from: LICENSE
+          to: .
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: arm64
+      uri: https://github.com/fakiolinho/pq-doctor/releases/download/v0.20.1/pq-doctor-aarch64-apple-darwin.tar.gz
+      sha256: 1487305ddf847b0a5926ed2b84cd33328eefc26f3f0e20164b388bc055a9cd7b
+      bin: pq-doctor
+      files:
+        - from: pq-doctor
+          to: .
+        - from: LICENSE
+          to: .
+    - selector:
+        matchLabels:
+          os: windows
+          arch: amd64
+      uri: https://github.com/fakiolinho/pq-doctor/releases/download/v0.20.1/pq-doctor-x86_64-pc-windows-msvc.zip
+      sha256: d3685c096cd196d8ee1e2bb5ee45b614026cf3fa4b3616514b3c7f6e56e7c013
+      bin: pq-doctor.exe
+      files:
+        - from: pq-doctor.exe
+          to: .
+        - from: LICENSE
+          to: .
+    - selector:
+        matchLabels:
+          os: windows
+          arch: arm64
+      uri: https://github.com/fakiolinho/pq-doctor/releases/download/v0.20.1/pq-doctor-aarch64-pc-windows-msvc.zip
+      sha256: cfd8b6d6c2a48275e5bd8b2ad18af4265f22074eb30cb758a55d46f9e44b14ab
+      bin: pq-doctor.exe
+      files:
+        - from: pq-doctor.exe
+          to: .
+        - from: LICENSE
+          to: .

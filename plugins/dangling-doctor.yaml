@@ -1,0 +1,38 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: dangling-doctor
+spec:
+  version: v0.1.0
+  homepage: https://github.com/mrthankyou/dangling-doctor
+  shortDescription: Find dangling selectors and references
+  description: |
+    Finds label selectors and name references that resolve to nothing: a
+    Service selector with a typo, a Pod mounting a missing Secret, a Calico
+    BGPPeer selecting nodes by a label the next Kubernetes version removes.
+    Works against a live cluster (read-only) or on manifests in CI, and
+    reports as a table, JSON or SARIF.
+  caveats: |
+    Needs get/list on the resources it checks. A minimal ClusterRole is
+    included in the release archive (deploy/clusterrole.yaml).
+  platforms:
+    - selector: { matchLabels: { os: linux, arch: amd64 } }
+      uri: https://github.com/mrthankyou/dangling-doctor/releases/download/v0.1.0/dangling-doctor_linux_amd64.tar.gz
+      sha256: "f1416781ea5194a95c200d3ece023cc59b0a510396b826a53a52701250dbf8c8"
+      bin: kubectl-dangling_doctor
+    - selector: { matchLabels: { os: linux, arch: arm64 } }
+      uri: https://github.com/mrthankyou/dangling-doctor/releases/download/v0.1.0/dangling-doctor_linux_arm64.tar.gz
+      sha256: "c5834f4a888d41527547a16c20809a4b48c26306458b82d74d0dedc12dc14807"
+      bin: kubectl-dangling_doctor
+    - selector: { matchLabels: { os: darwin, arch: amd64 } }
+      uri: https://github.com/mrthankyou/dangling-doctor/releases/download/v0.1.0/dangling-doctor_darwin_amd64.tar.gz
+      sha256: "0629efb38b84096256f224073d878e29969474c28341b5050167d6747e724d84"
+      bin: kubectl-dangling_doctor
+    - selector: { matchLabels: { os: darwin, arch: arm64 } }
+      uri: https://github.com/mrthankyou/dangling-doctor/releases/download/v0.1.0/dangling-doctor_darwin_arm64.tar.gz
+      sha256: "287933e3fa5d97aba4bd8c9274f5e4a4af95de9eeca7b0ef97c7a6b329249153"
+      bin: kubectl-dangling_doctor
+    - selector: { matchLabels: { os: windows, arch: amd64 } }
+      uri: https://github.com/mrthankyou/dangling-doctor/releases/download/v0.1.0/dangling-doctor_windows_amd64.zip
+      sha256: "4d16d61582ea7c84b6980891377757fa1ffc594c43a9b9861274c908fd06b098"
+      bin: kubectl-dangling_doctor.exe

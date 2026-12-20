@@ -1,0 +1,52 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: npadvisor
+spec:
+  version: v0.1.1
+  homepage: https://github.com/kevinfinalboss/npadvisor
+  shortDescription: Build NetworkPolicies from real traffic, safely
+  description: |
+    Records who talks to whom in the cluster (Cilium Hubble or a short-lived
+    conntrack DaemonSet), generates least-privilege NetworkPolicies (and
+    CiliumNetworkPolicies where needed), simulates what a set of policies
+    would block before you apply it, and audits existing policies against
+    real traffic. It never writes to the cluster except for the temporary
+    recording agents.
+  caveats: |
+    "record --source conntrack" (the default when the cluster has no Hubble
+    Relay) creates a temporary namespace with a hostNetwork DaemonSet that
+    has CAP_NET_ADMIN, so it needs permission to create namespaces and
+    DaemonSets, and the namespace is labeled for the privileged Pod
+    Security level. It is deleted when recording ends.
+  platforms:
+    - selector:
+        matchLabels: {os: linux, arch: amd64}
+      uri: https://github.com/kevinfinalboss/npadvisor/releases/download/v0.1.1/npadvisor_linux_amd64.tar.gz
+      sha256: db7d48216d4d4fb76bc1ea3d445483390bee4a8beedf91aaf766187d18174d30
+      bin: npadvisor
+    - selector:
+        matchLabels: {os: linux, arch: arm64}
+      uri: https://github.com/kevinfinalboss/npadvisor/releases/download/v0.1.1/npadvisor_linux_arm64.tar.gz
+      sha256: 84865d29e1f47b1e8e1e97083d7ab0791b095be165704adb75b306b3c323bc49
+      bin: npadvisor
+    - selector:
+        matchLabels: {os: darwin, arch: amd64}
+      uri: https://github.com/kevinfinalboss/npadvisor/releases/download/v0.1.1/npadvisor_darwin_amd64.tar.gz
+      sha256: f217959888155062a73b977df4c73b2acb2351349669153808374ba330bd2ac1
+      bin: npadvisor
+    - selector:
+        matchLabels: {os: darwin, arch: arm64}
+      uri: https://github.com/kevinfinalboss/npadvisor/releases/download/v0.1.1/npadvisor_darwin_arm64.tar.gz
+      sha256: f76bf2eee7edb481aeb7d3c8c5deccb5f9113b302d411ad3956dce2833444659
+      bin: npadvisor
+    - selector:
+        matchLabels: {os: windows, arch: amd64}
+      uri: https://github.com/kevinfinalboss/npadvisor/releases/download/v0.1.1/npadvisor_windows_amd64.zip
+      sha256: 3cc22b4d7bcdb2b822d1e5f6108991a58eea6ce23e31699a620589612c7a981c
+      bin: npadvisor.exe
+    - selector:
+        matchLabels: {os: windows, arch: arm64}
+      uri: https://github.com/kevinfinalboss/npadvisor/releases/download/v0.1.1/npadvisor_windows_arm64.zip
+      sha256: cfd9cd23f3c38bbb607728735b2e708c528ca62eb287e96ef996eb94df147081
+      bin: npadvisor.exe

@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: podtrace
 spec:
-  version: "v0.15.8"
+  version: "v0.15.9"
   homepage: https://github.com/gma1k/podtrace
   shortDescription: eBPF diagnostics for Kubernetes pods
   description: |
@@ -35,27 +35,27 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/gma1k/podtrace/releases/download/v0.15.8/podtrace_linux_amd64.tar.gz
-    sha256: 3855d1e583d71fe8b0c48634925f664c01dd9401df6b71c84d8ef7cb94ba300d
+    uri: https://github.com/gma1k/podtrace/releases/download/v0.15.9/podtrace_linux_amd64.tar.gz
+    sha256: ee73a1bdf5b4771733532dd38bde461dc9d28ced826493aa7ae0f07c7b421690
     bin: podtrace
   - selector:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/gma1k/podtrace/releases/download/v0.15.8/podtrace_linux_arm64.tar.gz
-    sha256: 1f3cd55440fb5b2b9ae33728e6548fd298c93084d79536c508ed47a339542a5a
+    uri: https://github.com/gma1k/podtrace/releases/download/v0.15.9/podtrace_linux_arm64.tar.gz
+    sha256: 4e7045f56078b5c3578b6fbf5e406cb14f6dc2601d8c55b8d2d126ad332ee71b
     bin: podtrace
   - selector:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/gma1k/podtrace/releases/download/v0.15.8/podtrace_darwin_amd64.tar.gz
-    sha256: 4e804cb991b69ca536839fe5f705ec2bd88de43bdb2f0c467c553aa3197346b2
+    uri: https://github.com/gma1k/podtrace/releases/download/v0.15.9/podtrace_darwin_amd64.tar.gz
+    sha256: 6e0088d62de3ac9b4ce29c9de2bddb766328793acd39b48f59722816ff28bf21
     bin: podtrace
   - selector:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/gma1k/podtrace/releases/download/v0.15.8/podtrace_darwin_arm64.tar.gz
-    sha256: 17cf7ee5463248b864d5e754a48de0e194884d45da7435c3d2e6cd1665c46268
+    uri: https://github.com/gma1k/podtrace/releases/download/v0.15.9/podtrace_darwin_arm64.tar.gz
+    sha256: 552763a580776a2fac6a54ed1fe9af3a5a1a251fb899900023872350116ca546
     bin: podtrace

@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: finalizer-doctor
 spec:
-  version: "v0.1.13"
+  version: "v0.2.0"
   homepage: https://github.com/alexremn/finalizer-doctor
   shortDescription: Safely diagnose & clear stuck finalizers
   description: |
@@ -18,34 +18,34 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.1.13/finalizer-doctor_linux_amd64.tar.gz
-    sha256: 650d1e8e89626922fa3a8572555665f37de609e42a448cbb187ccdca0d855e02
+    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.2.0/finalizer-doctor_linux_amd64.tar.gz
+    sha256: a9d340396d0f3df1092e29364b79ef2da40dfae5def3a1af6cec0729cace0b30
     bin: kubectl-finalizer_doctor
   - selector:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.1.13/finalizer-doctor_linux_arm64.tar.gz
-    sha256: 07c5751567ac40a541c4ced0e69dadca64a883b8c568904d8c3f83a185710c16
+    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.2.0/finalizer-doctor_linux_arm64.tar.gz
+    sha256: 5cf281408d220416b5ab85d095b5162f69d3ca7807c4acaf4bd4d59b2f88584d
     bin: kubectl-finalizer_doctor
   - selector:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.1.13/finalizer-doctor_darwin_amd64.tar.gz
-    sha256: 221bcfa7e9fb49c63449ae824cf6b16cf9c1acfe1b01de94f74be66c8f7d09f2
+    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.2.0/finalizer-doctor_darwin_amd64.tar.gz
+    sha256: 33901343f439090dca54f42ee1a7b08441566a334b1f023618ebe135c26ba683
     bin: kubectl-finalizer_doctor
   - selector:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.1.13/finalizer-doctor_darwin_arm64.tar.gz
-    sha256: b2b8663412960f33e3593052e0e610c46b8debe8d417470bfc724f1071fd2f0c
+    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.2.0/finalizer-doctor_darwin_arm64.tar.gz
+    sha256: 83734763c07a096551978e0ec2cdb87d62cfd669dc5c45ba18227216f8ef07c0
     bin: kubectl-finalizer_doctor
   - selector:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.1.13/finalizer-doctor_windows_amd64.tar.gz
-    sha256: fbcc7b3c0ff2ed364b705e477ee73328e4a0513f27c88b969b9d863ba4a53a8c
+    uri: https://github.com/alexremn/finalizer-doctor/releases/download/v0.2.0/finalizer-doctor_windows_amd64.tar.gz
+    sha256: 869a76bac12612d1a0b2044d4270502977f0e6e25b3ab56d5f1b4b263b38c36a
     bin: kubectl-finalizer_doctor.exe

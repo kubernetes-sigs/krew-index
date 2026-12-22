@@ -1,0 +1,95 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: deck
+spec:
+  version: "v0.1.0"
+  homepage: https://kubemoot.github.io/kubectl-deck/
+  shortDescription: Open the dashboards of your cluster from a menu
+  description: |
+    kubectl deck lists the dashboards your cluster advertises with Homepage
+    annotations, starts the port-forward for the one you choose, copies its
+    login to the clipboard and opens your browser. It keeps the forward up when
+    the pod is replaced, uses the cluster, context and credentials kubectl
+    already uses, and binds only to this machine's loopback address.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.1.0/kubectl-deck_v0.1.0_linux_amd64.tar.gz
+    sha256: 60c969a38ae2e1ff45a53b9c41de40ce05d14a11b3ac61e8db1300a69282677a
+    files:
+      - from: kubectl-deck
+        to: .
+      - from: LICENSE
+        to: .
+      - from: kubectl_complete-deck
+        to: .
+    bin: kubectl-deck
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.1.0/kubectl-deck_v0.1.0_linux_arm64.tar.gz
+    sha256: b23cf2d58830e0e99fa8eac0ddabea137d41657925271cb1fe3b621e6f0cf030
+    files:
+      - from: kubectl-deck
+        to: .
+      - from: LICENSE
+        to: .
+      - from: kubectl_complete-deck
+        to: .
+    bin: kubectl-deck
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.1.0/kubectl-deck_v0.1.0_darwin_amd64.tar.gz
+    sha256: c020406cc594489fd6caf3d804e7900fbeb631a55d0c1de4d8b2a9529f1edd63
+    files:
+      - from: kubectl-deck
+        to: .
+      - from: LICENSE
+        to: .
+      - from: kubectl_complete-deck
+        to: .
+    bin: kubectl-deck
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.1.0/kubectl-deck_v0.1.0_darwin_arm64.tar.gz
+    sha256: 84241a3d0506422c600cc5f53854b7828d655fcfc225247f5ffa9c20ce9bdf3d
+    files:
+      - from: kubectl-deck
+        to: .
+      - from: LICENSE
+        to: .
+      - from: kubectl_complete-deck
+        to: .
+    bin: kubectl-deck
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.1.0/kubectl-deck_v0.1.0_windows_amd64.zip
+    sha256: ce85d287b1931a6833254c438a85885ad8f002a2c6c9ca695e1cae9da4cce69e
+    files:
+      - from: kubectl-deck.exe
+        to: .
+      - from: LICENSE
+        to: .
+    bin: kubectl-deck.exe
+  - selector:
+      matchLabels:
+        os: windows
+        arch: arm64
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.1.0/kubectl-deck_v0.1.0_windows_arm64.zip
+    sha256: f11258ae510683b730d71dbaa954e786f3fb9962ca8bc27930f38484972c4eea
+    files:
+      - from: kubectl-deck.exe
+        to: .
+      - from: LICENSE
+        to: .
+    bin: kubectl-deck.exe

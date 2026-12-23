@@ -3,14 +3,14 @@ kind: Plugin
 metadata:
   name: status
 spec:
-  version: v0.7.31
+  version: v0.7.32
   platforms:
   - selector:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.31/status_linux_amd64.tar.gz
-    sha256: 53ed499a00a94514219b5f8b15a37a80c0bfe817bc65d738e8a854d43e181ed2
+    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.32/status_linux_amd64.tar.gz
+    sha256: 8a6eb1dc758088b41c58f208d19643a31908ae0ca8ad105519ec109422ede6a9
     files:
     - from: "./status"
       to: "."
@@ -21,8 +21,8 @@ spec:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.31/status_linux_arm64.tar.gz
-    sha256: 403ae1e787a73734cd371c27d6b1069447ea82a2afe4c0881b3078e42e286c07
+    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.32/status_linux_arm64.tar.gz
+    sha256: d3afacea1377a37a09a1d2f2a03a440b9c356ec0d2c5e3048d3b2b8db88d153b
     files:
     - from: "./status"
       to: "."
@@ -33,8 +33,8 @@ spec:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.31/status_darwin_amd64.tar.gz
-    sha256: 76e588c18730970a839bbfadbc2476b150447eaf50f4d605f8539a865794f721
+    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.32/status_darwin_amd64.tar.gz
+    sha256: 4630a70c4fb7f425ce0a2c8d616d93e0f4ff13aa7dc1350ac9eec7985e52b6da
     files:
     - from: "./status"
       to: "."
@@ -45,8 +45,8 @@ spec:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.31/status_darwin_arm64.tar.gz
-    sha256: 62e8e90b48ab20149e5ddaf4ca526ad8fb8dad43121d1824554ade6c670c5030
+    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.32/status_darwin_arm64.tar.gz
+    sha256: 84c9d8b03b1047c26331fac164138ea2da41b7a1efd94860156d9cfec9014ace
     files:
     - from: "./status"
       to: "."
@@ -57,8 +57,8 @@ spec:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.31/status_windows_amd64.zip
-    sha256: 40cef2180714207c619602bac83a359bddb8996a4ddcc8bd7abbae7897fc4ada
+    uri: https://github.com/bergerx/kubectl-status/releases/download/v0.7.32/status_windows_amd64.zip
+    sha256: 5b0a68693fb6311fa4548f2a4f594b04c980f8c9d7cacf9c98fd0690a94e370f
     files:
     - from: "/status.exe"
       to: "."

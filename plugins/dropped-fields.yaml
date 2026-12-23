@@ -1,0 +1,42 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: dropped-fields
+spec:
+  version: v0.1.0
+  homepage: https://github.com/Aanjney/kubectl-dropped-fields
+  shortDescription: Find manifest fields that the cluster would drop
+  description: |
+    The API server accepts a field whose feature gate is off, and then removes it.
+    kubectl apply reports success, also with a strict server-side dry run.
+
+    This plugin submits manifests as a server-side dry run, reports the fields that
+    the cluster would not store, and names the feature gate. It changes nothing.
+  caveats: |
+    It needs the same permissions as kubectl apply. With access to /metrics it can
+    also confirm that a feature gate is off.
+  platforms:
+    - selector: {matchLabels: {os: linux, arch: amd64}}
+      uri: https://github.com/Aanjney/kubectl-dropped-fields/releases/download/v0.1.0/kubectl-dropped-fields_linux_amd64.tar.gz
+      sha256: a87cb263e0b01e354acf71bf2164c388acaa9d3fb6944e5f4655f48fa9f105fd
+      bin: kubectl-dropped_fields
+    - selector: {matchLabels: {os: linux, arch: arm64}}
+      uri: https://github.com/Aanjney/kubectl-dropped-fields/releases/download/v0.1.0/kubectl-dropped-fields_linux_arm64.tar.gz
+      sha256: adae7bc3bef4f2f2a7836d0fffd3e356114ab2f301a11d615016bcfb88839d8d
+      bin: kubectl-dropped_fields
+    - selector: {matchLabels: {os: darwin, arch: amd64}}
+      uri: https://github.com/Aanjney/kubectl-dropped-fields/releases/download/v0.1.0/kubectl-dropped-fields_darwin_amd64.tar.gz
+      sha256: 1d32b454089a5843177b55ad1c9a04cc3c75ce0961f8069e94f708ffd9e630b9
+      bin: kubectl-dropped_fields
+    - selector: {matchLabels: {os: darwin, arch: arm64}}
+      uri: https://github.com/Aanjney/kubectl-dropped-fields/releases/download/v0.1.0/kubectl-dropped-fields_darwin_arm64.tar.gz
+      sha256: 5a5139875f58cbe34fb6bcc95e47b9def108848f08ed60ea6bbf633458fb0d2e
+      bin: kubectl-dropped_fields
+    - selector: {matchLabels: {os: windows, arch: amd64}}
+      uri: https://github.com/Aanjney/kubectl-dropped-fields/releases/download/v0.1.0/kubectl-dropped-fields_windows_amd64.zip
+      sha256: c9a8f6bcaaab520df30fa0f9f75b26accd9895ecb322098288f641f8ff992aec
+      bin: kubectl-dropped_fields.exe
+    - selector: {matchLabels: {os: windows, arch: arm64}}
+      uri: https://github.com/Aanjney/kubectl-dropped-fields/releases/download/v0.1.0/kubectl-dropped-fields_windows_arm64.zip
+      sha256: 76ebb110cb3d7c8b866e78cf754e069a1df20d20d27bf5e45749583151bc13ab
+      bin: kubectl-dropped_fields.exe

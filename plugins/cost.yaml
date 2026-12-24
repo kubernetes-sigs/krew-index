@@ -3,7 +3,7 @@ kind: Plugin
 metadata:
   name: cost
 spec:
-  version: v0.6.6
+  version: v0.7.0
   shortDescription: View cluster cost information
   description: |
     Uses Kubecost's API to gather and format cluster cost information broken
@@ -21,8 +21,8 @@ spec:
   homepage: https://github.com/kubecost/kubectl-cost
   platforms:
   - bin: kubectl-cost
-    uri: https://github.com/kubecost/kubectl-cost/releases/download/v0.6.6/kubectl-cost-darwin-amd64.tar.gz
-    sha256: f0e11734dd683d688ff1f47ed5d087f7eaad2761b0ef2281ebbd2f54ee670865
+    uri: https://github.com/kubecost/kubectl-cost/releases/download/v0.7.0/kubectl-cost-darwin-amd64.tar.gz
+    sha256: fc4566f2fd490345a92dc1ed962bfce681d38d3e5fa412154ab528d47bb5cedc
     files:
     - from: kubectl-cost
       to: .
@@ -33,8 +33,8 @@ spec:
         os: darwin
         arch: amd64
   - bin: kubectl-cost
-    uri: https://github.com/kubecost/kubectl-cost/releases/download/v0.6.6/kubectl-cost-darwin-arm64.tar.gz
-    sha256: bb58cb6c4a8b3d6a4a2152bb1f469601b0fbd57d5784a77bd3b9df864d59a375
+    uri: https://github.com/kubecost/kubectl-cost/releases/download/v0.7.0/kubectl-cost-darwin-arm64.tar.gz
+    sha256: 53714ef11eb4ac47213cad9347bbec9a87d8663de0df7850625516d287fa6c97
     files:
     - from: kubectl-cost
       to: .
@@ -45,8 +45,8 @@ spec:
         os: darwin
         arch: arm64
   - bin: kubectl-cost
-    uri: https://github.com/kubecost/kubectl-cost/releases/download/v0.6.6/kubectl-cost-linux-amd64.tar.gz
-    sha256: 1b9a768763b3a0dbcd8570935ad60c376542f137550abe049dd63fcec68a0eaf
+    uri: https://github.com/kubecost/kubectl-cost/releases/download/v0.7.0/kubectl-cost-linux-amd64.tar.gz
+    sha256: 4d608b38b2e43a5b17c114972ec622ad9746931623e7cef3e50355eba40a1b73
     files:
     - from: kubectl-cost
       to: .
@@ -57,8 +57,8 @@ spec:
         os: linux
         arch: amd64
   - bin: kubectl-cost.exe
-    uri: https://github.com/kubecost/kubectl-cost/releases/download/v0.6.6/kubectl-cost-windows-amd64.tar.gz
-    sha256: cf49f53f6a385d8eaaaff54329577a4a28e3d137b0b23a09c18caadf273572cd
+    uri: https://github.com/kubecost/kubectl-cost/releases/download/v0.7.0/kubectl-cost-windows-amd64.tar.gz
+    sha256: 2cf55b9baaa69e9ccf55a93f8ede0728c2b6f80e25fa7b4d7a7680eac9283b9d
     files:
     - from: kubectl-cost
       to: kubectl-cost.exe

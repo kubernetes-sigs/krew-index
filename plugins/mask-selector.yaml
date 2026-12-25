@@ -1,0 +1,42 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: mask-selector
+spec:
+  version: v0.3.0
+  homepage: https://github.com/wonderg/kubemask
+  shortDescription: Reproduce selector mismatches with masked names
+  description: |
+    KubeMask reads local manifests and builds fictional Service and Pod
+    examples that preserve a selector mismatch. You can inspect the examples
+    offline or preview a question for an AI provider before sending it.
+    The mapping to the original names stays on your machine.
+  platforms:
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/wonderg/kubemask/releases/download/v0.3.0/kubemask_0.3.0_darwin_amd64.tar.gz
+    sha256: 98d72fd5910b6c35e380842b2defe5c269c2fbc54d8e14d41852e6ed8840ef51
+    bin: kubemask
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/wonderg/kubemask/releases/download/v0.3.0/kubemask_0.3.0_darwin_arm64.tar.gz
+    sha256: 0e9402124c235c3f56eb339fdcf74a6ea174b96a5d867b4e1f9cf29915285077
+    bin: kubemask
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/wonderg/kubemask/releases/download/v0.3.0/kubemask_0.3.0_linux_amd64.tar.gz
+    sha256: 9e3bc5020d5ab5d8c18a4981e3391afc3b6df94bbe44374bd9a242c1eb196730
+    bin: kubemask
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/wonderg/kubemask/releases/download/v0.3.0/kubemask_0.3.0_linux_arm64.tar.gz
+    sha256: e24b16820d277cc1421ac64c066d7a567ffd206419e0a1341c0ee18828a31a01
+    bin: kubemask

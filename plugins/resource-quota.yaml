@@ -1,0 +1,47 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: resource-quota
+spec:
+  version: v0.2.1
+  homepage: https://github.com/chcdc/k8s-resource-quotas
+  shortDescription: Check ResourceQuota usage against a limit
+  description: |
+    Shows how much of each ResourceQuota is in use and can fail
+    a pipeline when usage passes a percentage.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/chcdc/k8s-resource-quotas/releases/download/v0.2.1/kubectl-resource_quota-linux-amd64.tar.gz
+    sha256: 78adcf6110471b5612292d888c8707fd6dc32b76a0742d28ef12e61daf80278d
+    bin: kubectl-resource_quota-linux-amd64
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/chcdc/k8s-resource-quotas/releases/download/v0.2.1/kubectl-resource_quota-linux-arm64.tar.gz
+    sha256: c92b1f9a70bdd5f0fc44b9241fa786fac5eaf579e5abcedb0f92e18faf19e67b
+    bin: kubectl-resource_quota-linux-arm64
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/chcdc/k8s-resource-quotas/releases/download/v0.2.1/kubectl-resource_quota-darwin-amd64.tar.gz
+    sha256: 71f4cb401eb496980018b060eab47cdec797bac590b846a8741eae44a6bad8b7
+    bin: kubectl-resource_quota-darwin-amd64
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/chcdc/k8s-resource-quotas/releases/download/v0.2.1/kubectl-resource_quota-darwin-arm64.tar.gz
+    sha256: fed9428e7b09f5b3ab44aeaaa5a8a1883af33158f26caac69ea7e23291c08e31
+    bin: kubectl-resource_quota-darwin-arm64
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/chcdc/k8s-resource-quotas/releases/download/v0.2.1/kubectl-resource_quota-windows-amd64.zip
+    sha256: 4ddb4ccca35845d568dbc37800d41bc7bca9e9e1300554ce78e97615edc4b6d8
+    bin: kubectl-resource_quota-windows-amd64.exe

@@ -1,0 +1,82 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: cpu-pin
+spec:
+  version: v0.1.0
+  homepage: https://github.com/kubectl-ltd/kubectl-cpu-pin
+  shortDescription: Inspect CPU pinning, NUMA, and CFS throttling
+  description: |
+    Inspects live Kubelet /proxy/configz and /proxy/metrics/cadvisor endpoints
+    (without requiring Prometheus) alongside Pod QoS and HugePages requests to:
+      - Verify active cpuManagerPolicy (static vs none), full-pcpus-only,
+        topologyManagerPolicy (single-numa-node), and reservedSystemCPUs
+      - Flag latency-sensitive Pods falling back to the shared CFS pool due to
+        Burstable QoS or fractional millicore CPU limits
+      - Detect hidden per-container CFS CPU throttling in real time
+      - Identify stranded 1Gi HugePages capacity across bare-metal nodes
+  caveats: |
+    Reading live Kubelet /configz and cAdvisor throttling requires RBAC get
+    access to nodes/proxy. Without nodes/proxy permission, Pod QoS, integer CPU
+    limits, and HugePages pinning checks still execute normally.
+  platforms:
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: arm64
+      uri: https://github.com/kubectl-ltd/kubectl-cpu-pin/releases/download/v0.1.0/kubectl-cpu-pin_v0.1.0_darwin_arm64.tar.gz
+      sha256: f4a3c66181169c88f5095eb8afa50ea9ec1b0ee409644342cabf7f03d7563d86
+      files:
+        - from: kubectl-cpu_pin
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-cpu_pin
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-cpu-pin/releases/download/v0.1.0/kubectl-cpu-pin_v0.1.0_darwin_amd64.tar.gz
+      sha256: adec3a1308c7471652100357d80147a1664e231cae64458f2c8842a61dff560b
+      files:
+        - from: kubectl-cpu_pin
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-cpu_pin
+    - selector:
+        matchLabels:
+          os: linux
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-cpu-pin/releases/download/v0.1.0/kubectl-cpu-pin_v0.1.0_linux_amd64.tar.gz
+      sha256: aaaa8d5322d2d091c631e26bb7322afc9718c2661f2e719a7ce704b254b31a13
+      files:
+        - from: kubectl-cpu_pin
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-cpu_pin
+    - selector:
+        matchLabels:
+          os: linux
+          arch: arm64
+      uri: https://github.com/kubectl-ltd/kubectl-cpu-pin/releases/download/v0.1.0/kubectl-cpu-pin_v0.1.0_linux_arm64.tar.gz
+      sha256: 8376cdaa87dd9df6cfda96760769fc4185c2c9595e6abcba7c27e1a6525b7fc2
+      files:
+        - from: kubectl-cpu_pin
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-cpu_pin
+    - selector:
+        matchLabels:
+          os: windows
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-cpu-pin/releases/download/v0.1.0/kubectl-cpu-pin_v0.1.0_windows_amd64.zip
+      sha256: f132cb9e146d7896e6113841a3c697287459b0aa09d1d9fdd7c17de0ff9e624f
+      files:
+        - from: kubectl-cpu_pin.exe
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-cpu_pin.exe

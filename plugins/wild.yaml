@@ -1,9 +1,11 @@
+# Template for krew-release-bot, which fills in the version, URLs and checksums
+# and opens the krew-index pull request (see .github/workflows/release.yml).
 apiVersion: krew.googlecontainertools.github.com/v1alpha2
 kind: Plugin
 metadata:
   name: wild
 spec:
-  version: v1.0.12
+  version: v1.1.0
   homepage: https://github.com/alex-vee-sh/kube-wild
   shortDescription: "Use wildcard patterns for kubectl get/describe/delete"
   description: |
@@ -14,8 +16,8 @@ spec:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.0.12/kubectl-wild_darwin_amd64.tar.gz
-    sha256: "386023176307c6d67003f05c8ff6c1e09ac97bf397034540b21465836a4ec99e"
+    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.1.0/kubectl-wild_darwin_amd64.tar.gz
+    sha256: b862e6a92890f6e77ac93ea526ae9c915f223196ad7250d132fcf6c03d0ffc0e
     bin: kubectl-wild
     files:
     - from: "kubectl-wild"
@@ -26,8 +28,8 @@ spec:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.0.12/kubectl-wild_darwin_arm64.tar.gz
-    sha256: "720e27e2490f59c3d4d9779d0f08384401ff0e1f980a58952100f5cb65db56bf"
+    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.1.0/kubectl-wild_darwin_arm64.tar.gz
+    sha256: 841617e8d59f8d8ac10f0e9f43123fbfd9b761b1e1d142fe2f060ae5627f45f0
     bin: kubectl-wild
     files:
     - from: "kubectl-wild"
@@ -38,8 +40,8 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.0.12/kubectl-wild_linux_amd64.tar.gz
-    sha256: "4ba2f553b2bcacb1a76b3f0f17dadfd3211d56acef4c2cb0682c5699d3cc3d5c"
+    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.1.0/kubectl-wild_linux_amd64.tar.gz
+    sha256: 44213ec4915189fd6cd676a3b7076f7710b9a31a69318ac101e8f4af73e12d6c
     bin: kubectl-wild
     files:
     - from: "kubectl-wild"
@@ -50,8 +52,8 @@ spec:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.0.12/kubectl-wild_linux_arm64.tar.gz
-    sha256: "eb3d43d029469d8d58b1ac7510372c6d24897ba52947627a8ff080ddc7c4f50e"
+    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.1.0/kubectl-wild_linux_arm64.tar.gz
+    sha256: 12710e575a96a6b95a6e165c8b7de9416e5c014b0bb43b26f23baa189431d3f0
     bin: kubectl-wild
     files:
     - from: "kubectl-wild"
@@ -62,8 +64,8 @@ spec:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.0.12/kubectl-wild_windows_amd64.tar.gz
-    sha256: "cd92c59fc2801cc99411fecf0d1694b30f2ac3ef44044a1120012321db36a6dd"
+    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.1.0/kubectl-wild_windows_amd64.tar.gz
+    sha256: 88cefd9a92d4fa4c2bf741e483f8ea35efea8f5646d8700d6f79c2ff6dff65a5
     bin: kubectl-wild.exe
     files:
     - from: "kubectl-wild.exe"
@@ -74,8 +76,8 @@ spec:
       matchLabels:
         os: windows
         arch: arm64
-    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.0.12/kubectl-wild_windows_arm64.tar.gz
-    sha256: "9a99794b4b913071b7cc7181cda31526abfa4babed398f7dbba2409d33b11129"
+    uri: https://github.com/alex-vee-sh/kube-wild/releases/download/v1.1.0/kubectl-wild_windows_arm64.tar.gz
+    sha256: 5ba19dac63cfef86f80268541b9834cbcf886433b2eabbd4d060884b2c38d1da
     bin: kubectl-wild.exe
     files:
     - from: "kubectl-wild.exe"

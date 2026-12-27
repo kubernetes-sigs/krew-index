@@ -1,0 +1,99 @@
+# The krew-index manifest, rendered by krew-release-bot for each release (.github/workflows/release.yml) and by
+# hack/krew-manifest.sh for the first, manual submission. One entry per archive goreleaser builds.
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: flink-triage
+spec:
+  version: v0.2.1
+  homepage: https://github.com/patrk/kubectl-flink
+  shortDescription: Health and triage of Flink jobs
+  description: |
+    For the Apache Flink Kubernetes Operator: one health value for every FlinkDeployment and FlinkSessionJob,
+    across namespaces and clusters, and the cause of a failing job with its evidence from the operator,
+    Kubernetes, the JobManager's logs and its REST API. A live terminal UI, the job graph, exceptions,
+    checkpoints, snapshots and a redacted handover bundle for a ticket. Read-only.
+  caveats: |
+    Tab completion: krew links only the plugin. Copy kubectl_complete-flink_triage from
+    ~/.krew/store/flink-triage/v0.2.1/ to a directory on your PATH.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/patrk/kubectl-flink/releases/download/v0.2.1/kubectl-flink_v0.2.1_linux_amd64.tar.gz
+    sha256: bacef73af11c4dec1dca1aacbdf2c86f8b9b5c0ae57ca849a52382f18105fdda
+    bin: kubectl-flink_triage
+    files:
+      - from: kubectl-flink_triage
+        to: .
+      - from: kubectl_complete-flink_triage
+        to: .
+      - from: LICENSE
+        to: .
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/patrk/kubectl-flink/releases/download/v0.2.1/kubectl-flink_v0.2.1_linux_arm64.tar.gz
+    sha256: 412527744bbae2273a598aa4d661b22d3b63040d5c41514e32fcd4bbc127120f
+    bin: kubectl-flink_triage
+    files:
+      - from: kubectl-flink_triage
+        to: .
+      - from: kubectl_complete-flink_triage
+        to: .
+      - from: LICENSE
+        to: .
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/patrk/kubectl-flink/releases/download/v0.2.1/kubectl-flink_v0.2.1_darwin_amd64.tar.gz
+    sha256: 56d6db446c89a8568f0a6af854e242613a11bc46798eb276365f7e12c9d1921b
+    bin: kubectl-flink_triage
+    files:
+      - from: kubectl-flink_triage
+        to: .
+      - from: kubectl_complete-flink_triage
+        to: .
+      - from: LICENSE
+        to: .
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/patrk/kubectl-flink/releases/download/v0.2.1/kubectl-flink_v0.2.1_darwin_arm64.tar.gz
+    sha256: 17c74cb93a73132f63df2df078d677f41531cd03dc195e101a04dabd95a8f314
+    bin: kubectl-flink_triage
+    files:
+      - from: kubectl-flink_triage
+        to: .
+      - from: kubectl_complete-flink_triage
+        to: .
+      - from: LICENSE
+        to: .
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/patrk/kubectl-flink/releases/download/v0.2.1/kubectl-flink_v0.2.1_windows_amd64.zip
+    sha256: 9cc5877200349f5582d2274d83ec9f21a1048b6b081ed282a39d90fa7c1aa43c
+    bin: kubectl-flink_triage.exe
+    files:
+      - from: kubectl-flink_triage.exe
+        to: .
+      - from: LICENSE
+        to: .
+  - selector:
+      matchLabels:
+        os: windows
+        arch: arm64
+    uri: https://github.com/patrk/kubectl-flink/releases/download/v0.2.1/kubectl-flink_v0.2.1_windows_arm64.zip
+    sha256: 28d3911be5ca80a21bc2e191440b88bb2f68f9c995edff9ac4ec657539df4bfe
+    bin: kubectl-flink_triage.exe
+    files:
+      - from: kubectl-flink_triage.exe
+        to: .
+      - from: LICENSE
+        to: .

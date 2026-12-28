@@ -1,0 +1,49 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: podclue
+spec:
+  version: v0.1.0
+  homepage: https://github.com/moitrasayan007/kubectl-podclue
+  shortDescription: Compare Pod health and detect replacements by UID
+  description: |
+    Save a local snapshot of a Pod before a fix and compare it afterward.
+    Check readiness and restart counts, or identify a replacement Pod
+    with the same name. Inspect container exits, scheduling conditions
+    and warning events filtered by Pod UID. Supports JSON output.
+  platforms:
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/moitrasayan007/kubectl-podclue/releases/download/v0.1.0/kubectl-podclue_darwin_amd64.tar.gz
+    sha256: "7051b671ce602e3eec939d0997c3be4f5df1fa1aa8c8d9e0ad31adf08fb526b7"
+    bin: kubectl-podclue
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/moitrasayan007/kubectl-podclue/releases/download/v0.1.0/kubectl-podclue_darwin_arm64.tar.gz
+    sha256: "ce3fe10c181ba9e34dfd6f4915b55922a3416b200de83c763f8a292e0267443e"
+    bin: kubectl-podclue
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/moitrasayan007/kubectl-podclue/releases/download/v0.1.0/kubectl-podclue_linux_amd64.tar.gz
+    sha256: "5efbd4f3038de8095427a9e454ba96fd27a6aa6cfa3d731fd080f01a0a700762"
+    bin: kubectl-podclue
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/moitrasayan007/kubectl-podclue/releases/download/v0.1.0/kubectl-podclue_linux_arm64.tar.gz
+    sha256: "a56a4cc19e7096abbac5bed5a4fd27ea0fd55bfeda50e7e578762246785a6452"
+    bin: kubectl-podclue
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/moitrasayan007/kubectl-podclue/releases/download/v0.1.0/kubectl-podclue_windows_amd64.zip
+    sha256: "285b6a97f56bc6d2787b2172e843b3da28c541a9ea7ed196007a7fa5895e89d0"
+    bin: kubectl-podclue.exe

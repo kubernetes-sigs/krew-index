@@ -12,10 +12,10 @@ spec:
     their caller left, the callers' inferred timeouts, timeout inversions
     and budget violations, per caller and callee.
   caveats: |
-    Once per cluster, a cluster-admin runs
-      kubectl deadlines install --bind-group <the group that runs sessions>
-    and runs it again after each upgrade, before the new plugin's sessions:
-    until then its probes are refused (https://github.com/shirzady1934/kubectl-deadlines#install).
+    Needs Kubernetes 1.30 or later and Linux nodes with BTF (x86-64 5.15 or
+    later; arm64 6.0 or later, not tested yet). A cluster-admin installs the
+    cluster side once per cluster, and again after each plugin upgrade:
+    until then the new plugin's probes are refused. Setup: https://github.com/shirzady1934/kubectl-deadlines#install
   platforms:
   - selector:
       matchLabels:

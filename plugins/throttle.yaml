@@ -1,0 +1,81 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: throttle
+spec:
+  version: v0.1.0
+  homepage: https://github.com/shirzady1934/kubectl-throttle
+  shortDescription: Measure p99 latency lost to CPU-limit throttling
+  description: |
+    Times each request of a workload with eBPF and measures how much of its
+    p99 overlapped CPU-limit (CFS bandwidth) throttling, suggests the
+    smallest limit that meets a target, checks a limit with an A/B in-place
+    resize, and writes it into your manifests. Probe Jobs run only for the
+    length of a session.
+  caveats: |
+    Needs Kubernetes 1.30 or later (1.35 for the trial command), and x86-64
+    Linux nodes with cgroup v2, kernel 5.15 or later and BTF. A cluster-admin
+    must install the cluster side (a namespace and an admission policy) once
+    per cluster, and again after each plugin upgrade, before the first
+    session; see https://github.com/shirzady1934/kubectl-throttle#install
+  platforms:
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/shirzady1934/kubectl-throttle/releases/download/v0.1.0/kubectl-throttle_v0.1.0_darwin_amd64.tar.gz
+    sha256: 5012186fb98e44819b760a243d7bfde8782ca746be827f0ebe987d1c49c4d27c
+    files:
+      - from: kubectl-throttle_v0.1.0_darwin_amd64/kubectl-throttle
+        to: .
+      - from: kubectl-throttle_v0.1.0_darwin_amd64/LICENSE
+        to: .
+    bin: kubectl-throttle
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/shirzady1934/kubectl-throttle/releases/download/v0.1.0/kubectl-throttle_v0.1.0_darwin_arm64.tar.gz
+    sha256: 231ed4094472923887d633739ed21ef770b0cc358b0bf19f90d50b3785f7fc6a
+    files:
+      - from: kubectl-throttle_v0.1.0_darwin_arm64/kubectl-throttle
+        to: .
+      - from: kubectl-throttle_v0.1.0_darwin_arm64/LICENSE
+        to: .
+    bin: kubectl-throttle
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/shirzady1934/kubectl-throttle/releases/download/v0.1.0/kubectl-throttle_v0.1.0_linux_amd64.tar.gz
+    sha256: 40b53b3d534662660d9dba3d1a48bea3dca2c3e1bdeb5f9189597ccc84ae835d
+    files:
+      - from: kubectl-throttle_v0.1.0_linux_amd64/kubectl-throttle
+        to: .
+      - from: kubectl-throttle_v0.1.0_linux_amd64/LICENSE
+        to: .
+    bin: kubectl-throttle
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/shirzady1934/kubectl-throttle/releases/download/v0.1.0/kubectl-throttle_v0.1.0_linux_arm64.tar.gz
+    sha256: 9d098568c1a50ed0012e504d075bbbd15576ba11e3588b3e50aa3de9d52230ae
+    files:
+      - from: kubectl-throttle_v0.1.0_linux_arm64/kubectl-throttle
+        to: .
+      - from: kubectl-throttle_v0.1.0_linux_arm64/LICENSE
+        to: .
+    bin: kubectl-throttle
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/shirzady1934/kubectl-throttle/releases/download/v0.1.0/kubectl-throttle_v0.1.0_windows_amd64.tar.gz
+    sha256: 9527a671dfbc675efcc9c36d742ba4f603104915d66da26201dc8f827422151c
+    files:
+      - from: kubectl-throttle_v0.1.0_windows_amd64/kubectl-throttle.exe
+        to: .
+      - from: kubectl-throttle_v0.1.0_windows_amd64/LICENSE
+        to: .
+    bin: kubectl-throttle.exe

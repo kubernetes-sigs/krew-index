@@ -1,0 +1,55 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: tare
+spec:
+  version: v0.2.0
+  homepage: https://github.com/2listic/tare
+  shortDescription: Right-size workloads from CPU pressure, not usage
+  description: |
+    Recommends CPU and memory requests from Prometheus history. It reads
+    PSI to see whether a container is waiting for CPU, never sizes memory
+    below a runtime ceiling such as -Xmx or GOMEMLIMIT, never lowers or adds
+    CPU limits, and replays its changes through bin packing to report how
+    many nodes they free.
+    Read-only: it reads the API and an existing Prometheus through the API
+    server proxy, and installs nothing in the cluster.
+  caveats: |
+    Needs a Prometheus with cAdvisor data, reachable through the API server
+    proxy.
+  platforms:
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_linux_amd64.tar.gz
+    sha256: 93aa3653a0ffb208463bde873fe0534da28937279ab087d3a2e75a1a73dcd342
+    bin: kubectl-tare
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_linux_arm64.tar.gz
+    sha256: 543e0b2c9c989ed47c18d2fe9ee30718a3aff87860c3db8593b8db86687cec3a
+    bin: kubectl-tare
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_darwin_amd64.tar.gz
+    sha256: b5a9ef14c2ed3cab209f16385e488d6fe803c8b605d49cd9073f3bc7863efd9e
+    bin: kubectl-tare
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_darwin_arm64.tar.gz
+    sha256: c94989bad3a134e1a3ec3a2ea8cdea45e329341e38ed3382ad2d496648beff40
+    bin: kubectl-tare
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/2listic/tare/releases/download/v0.2.0/kubectl-tare_windows_amd64.zip
+    sha256: 234828e6dca5b20cae8e020fdab43aaaa82416829802a28eae556505209b6534
+    bin: kubectl-tare.exe

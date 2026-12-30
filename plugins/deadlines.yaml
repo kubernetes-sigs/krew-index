@@ -1,0 +1,79 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: deadlines
+spec:
+  version: v0.1.0
+  homepage: https://github.com/shirzady1934/kubectl-deadlines
+  shortDescription: Find timeouts that do not fit together
+  description: |
+    Watches your pods' TCP connections with eBPF for a few minutes, with no
+    payload, sidecar or restart, and reports callees that keep working after
+    their caller left, the callers' inferred timeouts, timeout inversions
+    and budget violations, per caller and callee.
+  caveats: |
+    Needs Kubernetes 1.30 or later and Linux nodes with BTF (x86-64 5.15 or
+    later; arm64 6.0 or later, not tested yet). A cluster-admin installs the
+    cluster side once per cluster, and again after each plugin upgrade:
+    until then the new plugin's probes are refused. Setup: https://github.com/shirzady1934/kubectl-deadlines#install
+  platforms:
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+    uri: https://github.com/shirzady1934/kubectl-deadlines/releases/download/v0.1.0/kubectl-deadlines_v0.1.0_darwin_amd64.tar.gz
+    sha256: 17353a0c633b0e857987b68f52df65a010aff450cbd6ab061b5c6a29d0dbc050
+    files:
+      - from: kubectl-deadlines_v0.1.0_darwin_amd64/kubectl-deadlines
+        to: .
+      - from: kubectl-deadlines_v0.1.0_darwin_amd64/LICENSE
+        to: .
+    bin: kubectl-deadlines
+  - selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+    uri: https://github.com/shirzady1934/kubectl-deadlines/releases/download/v0.1.0/kubectl-deadlines_v0.1.0_darwin_arm64.tar.gz
+    sha256: d0ebaa656f757e0b79e14fa53b5fabd593d476d150f3b010cd4322a0f57dedad
+    files:
+      - from: kubectl-deadlines_v0.1.0_darwin_arm64/kubectl-deadlines
+        to: .
+      - from: kubectl-deadlines_v0.1.0_darwin_arm64/LICENSE
+        to: .
+    bin: kubectl-deadlines
+  - selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+    uri: https://github.com/shirzady1934/kubectl-deadlines/releases/download/v0.1.0/kubectl-deadlines_v0.1.0_linux_amd64.tar.gz
+    sha256: 24e689f33a0ab1823b882f371c378135f1a9ee9bd128fd1435044d022cf7b909
+    files:
+      - from: kubectl-deadlines_v0.1.0_linux_amd64/kubectl-deadlines
+        to: .
+      - from: kubectl-deadlines_v0.1.0_linux_amd64/LICENSE
+        to: .
+    bin: kubectl-deadlines
+  - selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+    uri: https://github.com/shirzady1934/kubectl-deadlines/releases/download/v0.1.0/kubectl-deadlines_v0.1.0_linux_arm64.tar.gz
+    sha256: bccc3bef29b35e2909d2125a2b0870ae5c0a9e195ac0fdaf97ee0c38083dc31f
+    files:
+      - from: kubectl-deadlines_v0.1.0_linux_arm64/kubectl-deadlines
+        to: .
+      - from: kubectl-deadlines_v0.1.0_linux_arm64/LICENSE
+        to: .
+    bin: kubectl-deadlines
+  - selector:
+      matchLabels:
+        os: windows
+        arch: amd64
+    uri: https://github.com/shirzady1934/kubectl-deadlines/releases/download/v0.1.0/kubectl-deadlines_v0.1.0_windows_amd64.tar.gz
+    sha256: 501f6ce98d0465da9e912dd237eb630bb92a7e7e642cf3c790ce2542ffd4aca9
+    files:
+      - from: kubectl-deadlines_v0.1.0_windows_amd64/kubectl-deadlines.exe
+        to: .
+      - from: kubectl-deadlines_v0.1.0_windows_amd64/LICENSE
+        to: .
+    bin: kubectl-deadlines.exe

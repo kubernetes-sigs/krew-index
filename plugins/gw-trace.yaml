@@ -1,0 +1,83 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: gw-trace
+spec:
+  version: v0.1.0
+  homepage: https://github.com/kubectl-ltd/kubectl-gw-trace
+  shortDescription: Trace Gateway API routes and LoadBalancer health
+  description: |
+    Traces the end-to-end Kubernetes ingress and bare-metal/cloud LoadBalancer
+    chain in a single tree view:
+      - Audits GatewayClass, Gateway, HTTPRoute, and GRPCRoute conditions
+        (Accepted, Programmed, ResolvedRefs, and missing ReferenceGrants)
+      - Verifies Service backend existence, port alignment, and live Ready
+        EndpointSlice counts
+      - Diagnoses LoadBalancer Services stuck in <pending> or with zero Ready
+        endpoints across cloud controllers, MetalLB IPAddressPools, and Cilium
+        LB-IPAM pools
+  caveats: |
+    Requires RBAC get/list permissions on Services and EndpointSlices. Reading
+    Gateway API resources or MetalLB/Cilium IP pools is optional and degrades
+    gracefully when those CRDs are not installed.
+  platforms:
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: arm64
+      uri: https://github.com/kubectl-ltd/kubectl-gw-trace/releases/download/v0.1.0/kubectl-gw-trace_v0.1.0_darwin_arm64.tar.gz
+      sha256: d58f6bb7e33b644c2ac8a96944a49af18ed8652276ef15aab6620d25c3e1217f
+      files:
+        - from: kubectl-gw_trace
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-gw_trace
+    - selector:
+        matchLabels:
+          os: darwin
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-gw-trace/releases/download/v0.1.0/kubectl-gw-trace_v0.1.0_darwin_amd64.tar.gz
+      sha256: e2ba5d78fad2c7d0981d63cf101db8b7abb0860b8e21e8778f5c2a243523bbad
+      files:
+        - from: kubectl-gw_trace
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-gw_trace
+    - selector:
+        matchLabels:
+          os: linux
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-gw-trace/releases/download/v0.1.0/kubectl-gw-trace_v0.1.0_linux_amd64.tar.gz
+      sha256: 3a4965b3dd4ce23ad702051827241c12af7e400ed61e0fe5e0a6cf5cbb706c55
+      files:
+        - from: kubectl-gw_trace
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-gw_trace
+    - selector:
+        matchLabels:
+          os: linux
+          arch: arm64
+      uri: https://github.com/kubectl-ltd/kubectl-gw-trace/releases/download/v0.1.0/kubectl-gw-trace_v0.1.0_linux_arm64.tar.gz
+      sha256: e37b00b5e03fcc77e892dbee172c08865246084783d7673df0934242a8b037c9
+      files:
+        - from: kubectl-gw_trace
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-gw_trace
+    - selector:
+        matchLabels:
+          os: windows
+          arch: amd64
+      uri: https://github.com/kubectl-ltd/kubectl-gw-trace/releases/download/v0.1.0/kubectl-gw-trace_v0.1.0_windows_amd64.zip
+      sha256: 492123b7092c857a9d363bda294c75197b916a443b16ba9454d70b787b875746
+      files:
+        - from: kubectl-gw_trace.exe
+          to: .
+        - from: LICENSE
+          to: .
+      bin: kubectl-gw_trace.exe

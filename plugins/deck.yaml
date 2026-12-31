@@ -1,5 +1,5 @@
 # Template of the krew plugin manifest. The krew-release-bot renders it at each release
-# (v0.3.0 is the release tag, addURIAndSha downloads the archive and adds its uri
+# (v0.4.0 is the release tag, addURIAndSha downloads the archive and adds its uri
 # and sha256) and opens the pull request against kubernetes-sigs/krew-index. It is not valid
 # YAML until rendered: krew_manifest_test.go renders it the way the bot does and checks it
 # against .goreleaser.yaml. Test a release by hand with
@@ -9,7 +9,7 @@ kind: Plugin
 metadata:
   name: deck
 spec:
-  version: "v0.3.0"
+  version: "v0.4.0"
   homepage: https://kubemoot.github.io/kubectl-deck/
   shortDescription: Open your cluster's web UIs and tools from a menu
   description: |
@@ -25,8 +25,8 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.3.0/kubectl-deck_v0.3.0_linux_amd64.tar.gz
-    sha256: a766b769c99e1958984fbee956f82d87cc63a7c245efa8a54ed93d90372d8dc9
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_linux_amd64.tar.gz
+    sha256: 55a0f751b6cdcb6bdb2fa19726240f1b96c8a3416321acbc909d6db0a0246f6d
     files:
       - from: kubectl-deck
         to: .
@@ -39,8 +39,8 @@ spec:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.3.0/kubectl-deck_v0.3.0_linux_arm64.tar.gz
-    sha256: 1eeb02cda5f5cef36d2bdebe3f0c74acfa387bfa78c8f5ca8eadf6ca3a8343d0
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_linux_arm64.tar.gz
+    sha256: b74e1e4320ed30dc3efe27183ffc45dccd3088aedaf2eb6e76fa3f89884aad2b
     files:
       - from: kubectl-deck
         to: .
@@ -53,8 +53,8 @@ spec:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.3.0/kubectl-deck_v0.3.0_darwin_amd64.tar.gz
-    sha256: 1c15ef12cf1510b75797faa88acc70c20ef8600a58fdd40df177254a945671e4
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_darwin_amd64.tar.gz
+    sha256: ea4846fce13cccfe9e16e9b0f21d1b69f53828ec0fccf6fcf92ea8ddb0e95f1f
     files:
       - from: kubectl-deck
         to: .
@@ -67,8 +67,8 @@ spec:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.3.0/kubectl-deck_v0.3.0_darwin_arm64.tar.gz
-    sha256: baec42c8ec0e1d1e79f769ed2dc27e4705c9f4ea322163faf1f0b03a365a84aa
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_darwin_arm64.tar.gz
+    sha256: c2316ad2537a2ca25fec96e213178868ec423674da71b813814eede32ba6d335
     files:
       - from: kubectl-deck
         to: .
@@ -81,8 +81,8 @@ spec:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.3.0/kubectl-deck_v0.3.0_windows_amd64.zip
-    sha256: 8dcc8e7610c2773d1cc51312261bf9907ddcb34e2bd9b7b010073957faa165e3
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_windows_amd64.zip
+    sha256: ddc04a4b041af118086cc7a16e5c17295c73bdbfe7d70c1b3f3c9397d5c36b78
     files:
       - from: kubectl-deck.exe
         to: .
@@ -93,8 +93,8 @@ spec:
       matchLabels:
         os: windows
         arch: arm64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.3.0/kubectl-deck_v0.3.0_windows_arm64.zip
-    sha256: 0b96bf1ff4c230f8b0c6d80c29aa7720ede19e784ebd87a7b578e1a56c3895ac
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_windows_arm64.zip
+    sha256: 2f3c993704f53bceb3a25991447835aa9c493ab78a07491960ac72009b8b7f65
     files:
       - from: kubectl-deck.exe
         to: .

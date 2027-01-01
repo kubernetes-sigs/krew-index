@@ -1,7 +1,7 @@
 # Template of the krew plugin manifest. The krew-release-bot renders it at each release
-# (v0.4.0 is the release tag, addURIAndSha downloads the archive and adds its uri
+# (v0.5.0 is the release tag, addURIAndSha downloads the archive and adds its uri
 # and sha256) and opens the pull request against kubernetes-sigs/krew-index. It is not valid
-# YAML until rendered: krew_manifest_test.go renders it the way the bot does and checks it
+# YAML until rendered: test/repocheck/krew_manifest_test.go renders it the way the bot does and checks it
 # against .goreleaser.yaml. Test a release by hand with
 #   kubectl krew install --manifest=deck.yaml --archive=<archive>
 apiVersion: krew.googlecontainertools.github.com/v1alpha2
@@ -9,7 +9,7 @@ kind: Plugin
 metadata:
   name: deck
 spec:
-  version: "v0.4.0"
+  version: "v0.5.0"
   homepage: https://kubemoot.github.io/kubectl-deck/
   shortDescription: Open your cluster's web UIs and tools from a menu
   description: |
@@ -25,8 +25,8 @@ spec:
       matchLabels:
         os: linux
         arch: amd64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_linux_amd64.tar.gz
-    sha256: 55a0f751b6cdcb6bdb2fa19726240f1b96c8a3416321acbc909d6db0a0246f6d
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.5.0/kubectl-deck_v0.5.0_linux_amd64.tar.gz
+    sha256: 16aa36519ccb6fbe44e8fa18f218119b39c5736f92741137e02279ce1c923654
     files:
       - from: kubectl-deck
         to: .
@@ -39,8 +39,8 @@ spec:
       matchLabels:
         os: linux
         arch: arm64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_linux_arm64.tar.gz
-    sha256: b74e1e4320ed30dc3efe27183ffc45dccd3088aedaf2eb6e76fa3f89884aad2b
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.5.0/kubectl-deck_v0.5.0_linux_arm64.tar.gz
+    sha256: 2eb3f194f767057b4da1098f52803340fdd872a156350b0da411615d58363934
     files:
       - from: kubectl-deck
         to: .
@@ -53,8 +53,8 @@ spec:
       matchLabels:
         os: darwin
         arch: amd64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_darwin_amd64.tar.gz
-    sha256: ea4846fce13cccfe9e16e9b0f21d1b69f53828ec0fccf6fcf92ea8ddb0e95f1f
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.5.0/kubectl-deck_v0.5.0_darwin_amd64.tar.gz
+    sha256: e316306db3900c90d0b99205c1f6ea84f19c615800648723c1ae5e0a44cb69f9
     files:
       - from: kubectl-deck
         to: .
@@ -67,8 +67,8 @@ spec:
       matchLabels:
         os: darwin
         arch: arm64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_darwin_arm64.tar.gz
-    sha256: c2316ad2537a2ca25fec96e213178868ec423674da71b813814eede32ba6d335
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.5.0/kubectl-deck_v0.5.0_darwin_arm64.tar.gz
+    sha256: 8d149c95d7bcce946278e13233a598207d94cbe483eac1455c3ddbd185f2e68c
     files:
       - from: kubectl-deck
         to: .
@@ -81,8 +81,8 @@ spec:
       matchLabels:
         os: windows
         arch: amd64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_windows_amd64.zip
-    sha256: ddc04a4b041af118086cc7a16e5c17295c73bdbfe7d70c1b3f3c9397d5c36b78
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.5.0/kubectl-deck_v0.5.0_windows_amd64.zip
+    sha256: a2095aafea4a14f335fd92b335e2ea52dc671c2fabaf759337c2f61248508605
     files:
       - from: kubectl-deck.exe
         to: .
@@ -93,8 +93,8 @@ spec:
       matchLabels:
         os: windows
         arch: arm64
-    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.4.0/kubectl-deck_v0.4.0_windows_arm64.zip
-    sha256: 2f3c993704f53bceb3a25991447835aa9c493ab78a07491960ac72009b8b7f65
+    uri: https://github.com/kubemoot/kubectl-deck/releases/download/v0.5.0/kubectl-deck_v0.5.0_windows_arm64.zip
+    sha256: 45e08d1756886849047311de982107b44666ed60150d7b4c3a0be1c61662147b
     files:
       - from: kubectl-deck.exe
         to: .

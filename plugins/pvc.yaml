@@ -1,0 +1,44 @@
+apiVersion: krew.googlecontainertools.github.com/v1alpha2
+kind: Plugin
+metadata:
+  name: pvc
+spec:
+  version: v0.1.0
+  platforms:
+  - bin: kubectl-pvc
+    uri: https://github.com/pvc-explorer-operator/kubectl-pvc-explorer/releases/download/v0.1.0/kubectl-pvc-explorer_0.1.0_linux_arm64.tar.gz
+    sha256: cd9c4d0ff7512da02575ff7073a0b68c0c720cee5029fad0ad4a3728eefec093
+    selector:
+      matchLabels:
+        os: linux
+        arch: arm64
+  - bin: kubectl-pvc
+    uri: https://github.com/pvc-explorer-operator/kubectl-pvc-explorer/releases/download/v0.1.0/kubectl-pvc-explorer_0.1.0_linux_amd64.tar.gz
+    sha256: 1e8cd15d788376eb59b34be7e5429b844feee1da1d6e13b5e5afc9c5d37b679e
+    selector:
+      matchLabels:
+        os: linux
+        arch: amd64
+  - bin: kubectl-pvc
+    uri: https://github.com/pvc-explorer-operator/kubectl-pvc-explorer/releases/download/v0.1.0/kubectl-pvc-explorer_0.1.0_darwin_arm64.tar.gz
+    sha256: af9575e31354f89d04e9af89c6f5ad0e31e7b6521facb5dc04dd102c6bf15a52
+    selector:
+      matchLabels:
+        os: darwin
+        arch: arm64
+  - bin: kubectl-pvc
+    uri: https://github.com/pvc-explorer-operator/kubectl-pvc-explorer/releases/download/v0.1.0/kubectl-pvc-explorer_0.1.0_darwin_amd64.tar.gz
+    sha256: 80d24b9c2d13a6ad32b85cf4d1fa388eac93149d76c8638136f945ece5aec1fe
+    selector:
+      matchLabels:
+        os: darwin
+        arch: amd64
+  shortDescription: Browse and manage PVC contents
+  homepage: https://github.com/pvc-explorer-operator/kubectl-pvc-explorer
+  caveats: |
+    On macOS, the `mount` command requires macFUSE.
+    Install it from: https://github.com/macfuse/macfuse/wiki/Getting-Started
+  description: |
+    A kubectl plugin to browse and manage PersistentVolumeClaim contents
+    via the PVC Explorer operator. Supports listing, reading, copying,
+    and mounting PVC files directly from the CLI.
